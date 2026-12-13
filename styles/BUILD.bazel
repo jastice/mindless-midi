@@ -66,6 +66,7 @@ CLAUDIA_STYLES = [
     "big_beat_razor_breaks",
     "electro",
     "french_electro",
+    "pull_up",
 ]
 
 style_pack(

@@ -16,7 +16,7 @@ import type { PieceOptions } from "../engine/piece.js";
 import { SetConductor, type Slice } from "../engine/set.js";
 import type { Bar, TransitionType } from "../engine/types.js";
 import { type Stereo, stereo } from "./dsp.js";
-import { bandShare } from "./measure.js";
+import { bandShare, measureWeight } from "./measure.js";
 import { stemMoves } from "./moves.js";
 import type { DeckBar, ToStems, ToWorker } from "./protocol.js";
 import { barScore } from "./score.js";
@@ -52,7 +52,7 @@ function fresh(bar: Bar): boolean {
 }
 
 /** One deck's bar as the player sends it. */
-function deckBar(bar: Bar, notes: ScoreNote[]): DeckBar {
+function deckBar(bar: Bar, notes: ScoreNote[], floor: number): DeckBar {
   const style = byId.get(bar.info.styleId)!;
   const parts = partLevels(style.corpus);
   const sound = styleSound(style.corpus);
@@ -63,7 +63,7 @@ function deckBar(bar: Bar, notes: ScoreNote[]): DeckBar {
     levels: Object.fromEntries(style.corpus.instruments.map((i) => [i.role, i.volume])) as Partial<Record<Role, number>>,
     ...(parts && { partLevels: parts }),
     notes,
-    mix: { intensity: bar.info.intensity, lean: velocityScale(bar.info.intensity, FLOOR) },
+    mix: { intensity: bar.info.intensity, lean: velocityScale(bar.info.intensity, floor) },
     touch: true,
     ...(sound && { sound }),
     ...(moves && { moves }),
@@ -80,7 +80,7 @@ interface Heard {
 }
 
 /** Slices `from` to `to` of a set through the worker. Every slice from the first is scored, so each deck's sounds are set up. */
-async function play(slices: Slice[], from: number, to: number): Promise<Heard> {
+async function play(slices: Slice[], from: number, to: number, floor = FLOOR): Promise<Heard> {
   posted = [];
   deckPiece.fill(null);
   const programs = [new Map<number, number>(), new Map<number, number>()];
@@ -98,7 +98,7 @@ async function play(slices: Slice[], from: number, to: number): Promise<Heard> {
     const b = other && score(other, start);
     if (i >= from) {
       const t = performance.now();
-      send({ type: "bar", engine: "synth", start, frames: n, ...deckBar(own, a), ...(other && { with: deckBar(other, b!) }) });
+      send({ type: "bar", engine: "synth", start, frames: n, ...deckBar(own, a, floor), ...(other && { with: deckBar(other, b!, floor) }) });
       // (The worker renders on a promise chain with nothing to wait for: by the next turn of the loop the bar is done.)
       await new Promise((r) => setImmediate(r));
       ms.push(performance.now() - t);
@@ -279,4 +279,41 @@ test("two decks through the worker: one low end in a transition, a swap without 
   }
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   console.log(`render time per bar at ${SR} Hz: ${mean(one).toFixed(0)} ms with one deck, ${mean(two).toFixed(0)} ms with two (${one.length} and ${two.length} bars)`);
+});
+
+test("Pull Up through a full build, deck stop and long blend into the next style", async () => {
+  const floor = 0.5; // Claudia player expression
+  const set = new SetConductor(claudia, "LOCKED", { ...SET, expression: { gestures: true, velocityFloor: floor } });
+  assert.ok(set.pin(0, "pull_up"));
+  const t = set.planTransition(0);
+  assert.equal(t.type, "blend");
+  const end = t.start + t.bars;
+  const slices = Array.from({ length: end + AFTER }, () => set.nextSlice());
+  const { mix, frames, ms } = await play(slices, 0, slices.length, floor);
+  const offset = (bar: number) => frames.slice(0, bar).reduce((a, b) => a + b, 0);
+  const body = cut(mix, offset(16), offset(t.start));
+  const w = measureWeight(body, SR);
+  const after = cut(mix, offset(end), mix.l.length);
+  const first = cut(mix, offset(16), offset(16 + AFTER));
+  assert.ok(Math.abs(db(power(first) / power(after))) < 3, "opening grooves on the two decks");
+  assert.ok(Math.abs(db(power(body)) + 25) < 2.5, "whole body at club level");
+  assert.ok(w.lowCorrelation > 0.95 && w.sub > 0.25 && w.sub < 0.75);
+  assert.ok(peak(mix) < 0.85);
+  assert.ok(ms.reduce((a, b) => a + b, 0) < (mix.l.length / SR) * 250);
+  const lows: number[] = [];
+  let stops = 0;
+  for (let b = 16; b < t.start; b++) {
+    const bar = slices[b]!.decks[0]!.bar;
+    const audio = cut(mix, offset(b), offset(b + 1));
+    if (bar.info.parts!.includes("step")) lows.push(db(low(audio)));
+    if (!bar.moves?.some((m) => m.target === "brake")) continue;
+    // The riser must also stop. An unprocessed FX return fills this gap.
+    assert.equal(power(cut(audio, Math.ceil(audio.l.length * 0.95), audio.l.length)), 0);
+    assert.ok(power(cut(mix, offset(b + 1), offset(b + 2))) > 0.001);
+    stops++;
+  }
+  assert.ok(stops > 0);
+  lows.sort((a, b) => a - b);
+  const at = (q: number) => lows[Math.floor(q * lows.length)]!;
+  assert.ok(at(0.95) - at(0.05) < 5.5, `low end spread ${at(0.95) - at(0.05)} dB`);
 });

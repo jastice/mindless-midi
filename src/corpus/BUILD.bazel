@@ -43,6 +43,7 @@ ts_test(
         "//styles/french_electro:corpus",
         "//styles/minimal_techno:corpus",
         "//styles/psychedelic_house:corpus",
+        "//styles/pull_up:corpus",
     ],
     deps = [":corpus"],
 )

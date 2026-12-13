@@ -200,6 +200,14 @@ Object.assign(PRESETS, {
     duck: { depth: { bass: 0.36, pad: 0.62, comp: 0.48, arp: 0.28, lead: 0.22 }, release: 0.17 },
     highpass: { lead: 240, arp: 200, comp: 220, pad: 220 },
   },
+  // Pull Up: dry sub, flick the end of each syllable across the room.
+  pull_up: {
+    reverb: { seconds: 1.35, predelay: 0.028, bright: 0.48, send: { lead: 0.22, arp: 0.15, comp: 0.12, pad: 0.39, drums: 0.045 } },
+    delay: { beats: 0.75, feedback: 0.34, send: { lead: 0.27, arp: 0.18, comp: 0.1 } },
+    chorus: ["pad"],
+    duck: { depth: { bass: 0.3, pad: 0.58, comp: 0.26, arp: 0.2, lead: 0.12 }, release: 0.13 },
+    highpass: { lead: 215, arp: 260, comp: 185, pad: 240 },
+  },
 } satisfies Record<string, MixPreset>);
 
 const DEFAULT_PRESET: MixPreset = { reverb: { seconds: 1.8, predelay: 0.02, bright: 0.5, send: { lead: 0.2, pad: 0.3 } }, highpass: {} };

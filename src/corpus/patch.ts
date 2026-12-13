@@ -153,12 +153,16 @@ export const Patch = z
         z.object({
           freq: z.number().min(100).max(8000).describe("Centre, Hz."),
           q: z.number().min(0.5).max(20).describe("Narrowness."),
+          sweep: z.object({
+            to: z.number().min(100).max(8000).describe("Final vowel resonance, Hz."),
+            seconds: seconds(0.005, 2).describe("Seconds to reach it from freq. A tied slide continues the same syllable."),
+          }).optional().describe("Use a moving band-pass resonance for a sung vowel transition, e.g. 350 to 800 Hz for oo to ah."),
           gain: z.number().min(0).max(4).describe("Level added to the filtered sound."),
         }),
       )
       .max(4)
       .optional()
-      .describe("Fixed resonances added beside the filter, as in a voice or an instrument's body (a choir 'ah' is about 700, 1200 and 2600 Hz). Omit for a plain synth."),
+      .describe("Resonances added beside the filter, as in a voice or an instrument's body (a choir 'ah' is about 700, 1200 and 2600 Hz). Omit for a plain synth."),
     hp: z.number().min(20).max(4000).optional().describe("Low cut after the filter, Hz, to thin a sound out (a muted trumpet, a stab that must stay out of the bass). Omit for none."),
     level: z.number().min(0).max(1.5).describe("Output level before the mix; the mix then balances parts by role. 0.4-0.6 is normal; lower it for patches with drive or high resonance."),
   })

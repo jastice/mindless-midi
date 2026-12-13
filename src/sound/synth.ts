@@ -587,7 +587,20 @@ function sub(spec: Patch, designed = false): Voice {
         filt.tick(y);
         s = band ? filt.bp / q : filt.hp;
       }
-      for (let k = 0; k < forms.length; k++) s += forms[k]!.tick(y) * spec.formants![k]!.gain;
+      for (let k = 0; k < forms.length; k++) {
+        const form = spec.formants![k]!;
+        const filter = forms[k]!;
+        if (form.sweep) {
+          // Follow the envelope clock across ties. Move the vocal resonances
+          // independently of pitch, leaving space between their bands.
+          if (i % 16 === 0 && te < form.sweep.seconds + 16 / sr) {
+            const x = Math.min(1, te / form.sweep.seconds);
+            filter.set(form.freq + (form.sweep.to - form.freq) * x * x * (3 - 2 * x), form.q);
+          }
+          filter.tick(y);
+          s += filter.bp * form.gain;
+        } else s += filter.tick(y) * form.gain;
+      }
       if (hp) {
         hp.tick(s);
         s = hp.hp;

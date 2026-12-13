@@ -93,7 +93,7 @@ export interface BarInfo {
   build?: { bar: number; bars: number };
 }
 
-export type MoveTarget = "gain" | "lowCut" | "highCut" | "lows" | "reverbSend" | "delaySend" | "patch" | "stutter" | "riser" | "impact";
+export type MoveTarget = "gain" | "lowCut" | "highCut" | "lows" | "reverbSend" | "delaySend" | "patch" | "stutter" | "brake" | "riser" | "impact";
 
 /**
  * A change to the sound over time that is not a note. Units, by target:
@@ -104,6 +104,7 @@ export type MoveTarget = "gain" | "lowCut" | "highCut" | "lows" | "reverbSend" |
  *   reverbSend, delaySend  the role's send level, 0..1; the style's own comes back after
  *   patch                `param` of the part's patch in its own unit ("cutoff" Hz, "q", "env", "drive")
  *   stutter              `from`: the slice repeated, beats; `to`: semitones the last repeat is pitched by; `param` "gate" halves each repeat
+ *   brake                playback speed from 1 to 0 over the stop, then silence to the barline
  *   riser                Hz of its band, from and to; its level follows
  *   impact               Hz of the thump, from and to; it rings on past the bar
  *

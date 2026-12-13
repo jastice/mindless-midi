@@ -55,6 +55,7 @@ import { Rng } from "../theory/rng.js";
 import { type Key, type ModeName, keysCompatible, pitchClass } from "../theory/theory.js";
 import { type BarSource, type Landing, MAX_SEEK_PIECE } from "./conductor.js";
 import { MIX_BARS, PHRASE_BARS, SLOT_BARS, mixBars } from "./grid.js";
+import { velocityScale } from "./parts.js";
 import { Piece, type PieceOptions, type Segment } from "./piece.js";
 import { type Bar, CHANNELS, type ControlEvent, type Move, OPEN_LOW, type TransitionInfo, type TransitionType } from "./types.js";
 
@@ -460,7 +461,16 @@ export class SetConductor implements BarSource {
       const [playOut, playIn] = swapped ? (([i, o]) => [o, i])(interleave(coming, leaving, mode)) : interleave(leaving, coming, mode);
       bar = this.render(a, index, bpm, playOut);
       let other = this.render(inc, index, bpm, playIn);
-      const moves = overlapMoves(t, s, out, deckOf(inc.index), bar.beats);
+      // Match the two body sections that meet at the bass swap. Use their
+      // written dynamics, so a seek midway gets the same fader position.
+      let ratio = 1;
+      if (t.type === "blend") {
+        const level = (piece: Piece, at: number) =>
+          velocityScale(piece.sectionAt(at)!.intensity, this.opts.expression?.velocityFloor);
+        // Harder hits also open the filter and drive the kick harder.
+        ratio = Math.pow(level(a.piece, t.start + t.swap - 1) / level(inc.piece, t.enter + t.swap), 1.6);
+      }
+      const moves = overlapMoves(t, s, out, deckOf(inc.index), bar.beats, ratio);
       bar = withMoves(bar, moves);
       other = withMoves(other, moves);
       slice = { index, bpm, decks: [{ deck: out, bar }, { deck: deckOf(inc.index), bar: other }], moves, dominant, transition: { type: t.type, from: a.index, to: inc.index, bar: s, bars: t.bars, swap: t.swap } };
@@ -820,14 +830,21 @@ function fader(points: readonly (readonly [number, number])[], x: number): numbe
  *   - A filter sweeps the outgoing deck's cut up across the whole overlap,
  *     under a riser on the incoming.
  */
-export function overlapMoves(t: Transition, s: number, o: 0 | 1, n: 0 | 1, beats: number): Move[] {
+export function overlapMoves(t: Transition, s: number, o: 0 | 1, n: 0 | 1, beats: number, ratio = 1): Move[] {
   const moves: Move[] = [];
   const rest = t.bars - t.swap;
   const filter = t.type === "filter";
   const top = filter ? FILTER_CUT : BLEND_CUT;
   const fade = (deck: 0 | 1, points: readonly (readonly [number, number])[]) => {
-    const from = fader(points, s);
-    const to = fader(points, s + 1);
+    // Trim only the louder deck, by at most 3 dB. Ease in and back
+    // over a four-bar slot on either side of the swap.
+    const trim = Math.max(0.708, Math.min(1, deck === n ? ratio : 1 / ratio));
+    const level = (bar: number) => {
+      const distance = Math.min(1, Math.abs(bar - t.swap) / SLOT_BARS);
+      return fader(points, bar) * (trim + (1 - trim) * distance);
+    };
+    const from = level(s);
+    const to = level(s + 1);
     if (from !== 1 || to !== 1) moves.push({ scope: { deck }, target: "gain", from, to, beats });
   };
   if (t.swap) fade(n, [[0, FADE.from], [Math.min(FADE.bars, t.swap - 1), FADE.ride], [t.swap - 1, FADE.ride], [t.swap, 1]]);

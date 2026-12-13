@@ -303,3 +303,18 @@ ts_test(
         "//src/theory",
     ],
 )
+
+ts_test(
+    name = "pull_up_test",
+    src = "pull_up.test.ts",
+    data = [
+        "//styles:claudia",
+        "//styles/pull_up:corpus",
+    ],
+    deps = [
+        ":sound",
+        "//src/corpus",
+        "//src/engine",
+        "//src/theory",
+    ],
+)

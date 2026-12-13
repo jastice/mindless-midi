@@ -217,3 +217,21 @@ test("an impact is a thump below 120 Hz with a noise tail, and ends in silence",
   assert.ok(Math.abs(w.l[end - 1]!) < 1e-9);
   assert.equal(rms(w, end), 0, "silent after it");
 });
+
+test("the brake slows both channels together and leaves a gap before the downbeat", () => {
+  const s = stereo(BAR);
+  for (let i = 0; i < BAR; i++) {
+    s.l[i] = i / BAR;
+    s.r[i] = -s.l[i]!;
+  }
+  const start = 3 * FPB;
+  const length = 0.75 * FPB;
+  const runner = new MoveRunner(SR);
+  runner.apply(s, "deck", [{ scope: "master", target: "brake", at: 3, beats: 0.75, from: 1, to: 0 }], FPB);
+  assert.equal(s.l[start], 0.75);
+  // At half time the needle has travelled 3/8 of the original distance.
+  assert.equal(s.l[start + length / 2], (start + length * 3 / 8) / BAR);
+  for (let i = 0; i < BAR; i++) assert.ok(s.l[i] === -s.r[i]!);
+  assert.ok(Math.abs(s.l[start + length - 1]!) < 0.001);
+  assert.equal(rms(s, start + length), 0);
+});

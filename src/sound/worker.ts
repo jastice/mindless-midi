@@ -30,7 +30,7 @@ import { covers, moveValue } from "../engine/moves.js";
 import { STEM_REF } from "./bus.js";
 import { StemWindow, type Stereo } from "./dsp.js";
 import { RoleLeveler } from "./leveler.js";
-import { MoveRunner, type StemMoves, impact, movesOn } from "./moves.js";
+import { MoveRunner, type StemMoves, brake, impact, movesOn } from "./moves.js";
 import type { DeckBar, StemEngine, ToStems, ToWorker } from "./protocol.js";
 import { MAX_SAMPLE_SECONDS, type SampleData, renderSampleNote } from "./sampler.js";
 import type { SoundSet } from "./sound_set.js";
@@ -259,7 +259,10 @@ class StemDeck {
     const out = new Map<Role, Stereo>();
     for (const [role, f] of this.fx) {
       if (f.w.base < msg.start) f.w.take(msg.start - f.w.base);
-      out.set(role, f.w.take(msg.frames));
+      // Effects bypass the music's high-pass, but stop with the record.
+      const audio = f.w.take(msg.frames);
+      for (const m of mv?.list ?? []) if (m.target === "brake" && covers(m, { role })) brake(audio, m, fpb);
+      out.set(role, audio);
       if (f.w.base >= f.until) this.fx.delete(role);
     }
     return out;

@@ -1427,3 +1427,17 @@ Sound, in Node through the synth:
   across notes has a precedent. Whether the per-sample loop stays
   bit-identical with the modulators guarded off is for step 2's comparison
   test to show.
+
+**Pull Up (`pull_up`), built 2026-12-12** by Codex (GPT-6). Swung UK garage at
+130–136 bpm. Two-step kicks turn into four on the floor at the top of the
+set's energy range. The clap travels with the kick pattern so the backbeat
+survives percussion swaps. Eleven parts include a sliding FM bass, organ
+jabs and a chopped lead whose resonances move through a vowel on each attack.
+Tied slides keep singing the same syllable. The optional `moves.brake` slows
+the record and riser together for three sixteenths, then leaves the last
+sixteenth clear. The downbeat lands on the original clock.
+
+Audition the “Soho VIP” drop with
+`?seed=REWIND&styles=pull_up&at=1.57&sound=synth`. The three forms leave
+16 bars on the tonic at each end for handoffs. The worker test in
+`src/sound/decks.test.ts` follows a full record into a 32-bar blend.

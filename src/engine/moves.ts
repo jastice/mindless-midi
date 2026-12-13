@@ -125,6 +125,10 @@ export class MovePlan {
     grid.build?.forEach((at, b) => {
       if (!at || at.bar !== 0) return;
       const n = at.bars;
+      if (rates.brake && rng.fork(`brake:${b}`).chance(rates.brake)) {
+        const stop: Move = { scope: "master", target: "brake", from: 1, to: 0, at: beatsPerBar - 1, beats: 0.75 };
+        this.planned.push({ scope: "master", target: "brake", start: b + n - 1, bars: 1, value: () => 0, once: stop });
+      }
       const cut = BUILD_CUT[n] ?? BUILD_CUT[4]!;
       this.planned.push({ scope: "master", target: "lowCut", start: b, bars: n, value: (x) => octaves(OPEN_LOW, cut, Math.pow(x, 1.5)) });
       this.planned.push({ scope: { role: "pad" }, target: "riser", start: b, bars: n, value: (x) => octaves(RISER.from, RISER.to, x) });

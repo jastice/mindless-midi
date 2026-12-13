@@ -135,6 +135,7 @@ export class MoveRunner {
     for (const m of list) if (m.target === "lows") this.shelf(s, `${key}:lows`, m, fpb);
     for (const m of list) if (m.target === "lowCut" || m.target === "highCut") this.cut(s, `${key}:${m.target}`, m, fpb);
     for (const m of list) if (m.target === "gain") gain(s, m, fpb);
+    for (const m of list) if (m.target === "brake") brake(s, m, fpb);
   }
 
   private cut(s: Stereo, key: string, m: Move, fpb: number): void {
@@ -274,6 +275,28 @@ export function impact(out: Stereo, m: Move, barFrame: number, fpb: number, sr: 
     out.r[j]! += v;
   }
   return barFrame + Math.round((m.at ?? 0) * fpb) + end;
+}
+
+/**
+ * Constant deceleration: after t frames the stylus has travelled t - t²/(2T).
+ * Write backwards so both interpolation samples still hold the original audio.
+ * Fade with the platter speed near the stop to avoid freezing on a DC offset.
+ */
+export function brake(s: Stereo, m: Move, fpb: number): void {
+  const start = Math.round((m.at ?? 0) * fpb);
+  const duration = Math.max(1, Math.round(m.beats * fpb));
+  const end = Math.min(start + duration, s.l.length);
+  s.l.fill(0, end);
+  s.r.fill(0, end);
+  for (let i = end - 1; i > start; i--) {
+    const t = i - start;
+    const pos = i - t * t / (2 * duration);
+    const j = Math.floor(pos);
+    const f = pos - j;
+    const level = Math.min(1, 3 * (1 - t / duration));
+    s.l[i] = level * (s.l[j]! + f * (s.l[j + 1]! - s.l[j]!));
+    s.r[i] = level * (s.r[j]! + f * (s.r[j + 1]! - s.r[j]!));
+  }
 }
 
 function gain(s: Stereo, m: Move, fpb: number): void {

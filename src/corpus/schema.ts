@@ -252,6 +252,7 @@ export const Moves = z
     drift: unit.describe("Chance per section that one part with a patch has its filter cutoff drift away and back across the section (the acid line). 0.2 to 0.5."),
     build: unit.describe("Chance that a drop has a build before it: kick out, the roll part, a rising high-pass and a riser, landing on an impact. Techno 1."),
     long: unit.describe("Share of builds that last 8 bars rather than 4."),
+    brake: unit.optional().describe("Chance of a turntable stop on the final beat of a build, leaving a short silence before the impact."),
     stutter: unit.describe("Chance per phrase end that the last beat stutters (a slice repeated to the barline). Techno 0.03 to 0.08; big beat more."),
     throw: unit.describe("Chance of an echo throw on the last beat before a break. 0 to 0.5."),
   })

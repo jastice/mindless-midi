@@ -1,0 +1,48 @@
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("//bazel:music.bzl", "music_style")
+load("//bazel:samples.bzl", "sample_kit")
+
+sample_kit(
+    name = "kit",
+    hits = {
+        "36": "@samples//danigb-sampled/tr909-detroit:kick-short",
+        "37": "@samples//danigb-samples/lm-2:stick-h",
+        "38": "@samples//danigb-samples/lm-2:snare-m",
+        "39": {
+            "default": "@samples//danigb-sampled/tr909-detroit:clap-2",
+            "soft": "@samples//danigb-sampled/tr909-detroit:clap-1",
+        },
+        "42": {
+            "default": "@samples//danigb-samples/lm-2:hhclosed",
+            "soft": "@samples//danigb-samples/lm-2:hhclosed-short",
+        },
+        "45": "@samples//danigb-samples/tr-808:lt50",
+        "46": "@samples//danigb-sampled/tr909-detroit:hihat-open-1",
+        "49": "@samples//danigb-samples/lm-2:crash",
+        "50": "@samples//danigb-samples/tr-808:mt50",
+        "70": "@samples//danigb-samples/lm-2:tambourine",
+    },
+)
+
+music_style(
+    name = "style",
+    bank = 68,
+    brief = "brief.md",
+    color = "#38f5ad",
+    corpus = "corpus.json",
+    kit = ":kit",
+    packs = [
+        "@samples//gleitz-musyngkite/lead-1-square",
+        "@samples//gleitz-musyngkite/lead-2-sawtooth",
+        "@samples//gleitz-musyngkite/pad-2-warm",
+        "@samples//gleitz-musyngkite/pad-3-polysynth",
+        "@samples//gleitz-musyngkite/synth-bass-1",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+copy_to_bin(
+    name = "corpus",
+    srcs = ["corpus.json"],
+    visibility = ["//visibility:public"],
+)

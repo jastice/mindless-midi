@@ -1,0 +1,815 @@
+{
+  "title": "Pull Up",
+  "description": "Pirate radio garage. A chopped voice, elastic sub and a two-step that snaps into four to the floor.",
+  "authors": ["Codex (GPT-6)"],
+  "tempo": {"min": 130, "max": 136},
+  "beatsPerBar": 4,
+  "swing": 0.57,
+  "swingUnit": "16th",
+  "humanize": 0.11,
+  "keys": [
+    {"tonic": "A", "mode": "aeolian"},
+    {"tonic": "E", "mode": "aeolian"},
+    {"tonic": "G", "mode": "aeolian"},
+    {"tonic": "D", "mode": "aeolian"},
+    {"tonic": "B", "mode": "aeolian"},
+    {"tonic": "C", "mode": "aeolian"},
+    {"tonic": "F#", "mode": "aeolian"}
+  ],
+  "instruments": [
+    {"role": "drums", "name": "Short skin & handclaps", "program": 0, "octave": 3, "volume": 0.76, "pan": 0},
+    {"role": "bass", "name": "Rubber sub", "program": 38, "octave": 1, "volume": 0.86, "pan": 0, "patch": "rubber"},
+    {"role": "arp", "name": "Bottle glass", "program": 80, "octave": 4, "volume": 0.21, "pan": 0, "patch": "glass"},
+    {"role": "comp", "name": "Drawbar jabs", "program": 90, "octave": 4, "volume": 0.32, "pan": 0, "patch": "skank"},
+    {"role": "pad", "name": "String machine", "program": 89, "octave": 4, "volume": 0.26, "pan": 0, "patch": "halo"},
+    {"role": "lead", "name": "Vowel cuts", "program": 81, "octave": 4, "volume": 0.39, "pan": 0, "patch": "mouth"}
+  ],
+  "parts": [
+    {"id": "step", "role": "drums", "enters": 0, "lanes": ["kick", "clap"]},
+    {"id": "shuffle", "role": "drums", "enters": 0.04, "lanes": ["closedHat", "openHat", "crash"]},
+    {"id": "sub", "role": "bass", "enters": 0, "patch": "rubber"},
+    {"id": "ping", "role": "arp", "enters": 0.09, "group": "line", "patch": "glass"},
+    {"id": "vox", "role": "lead", "enters": 0.13, "group": "line", "patch": "mouth"},
+    {"id": "strings", "role": "pad", "enters": 0.07, "patch": "halo"},
+    {"id": "organ", "role": "comp", "enters": 0.24, "group": "line", "patch": "skank"},
+    {"id": "stick", "role": "drums", "enters": 0.29, "lanes": ["rim"], "group": "perc"},
+    {"id": "shells", "role": "drums", "enters": 0.46, "lanes": ["tomLow", "tomHigh"], "group": "perc"},
+    {"id": "tamb", "role": "drums", "enters": 0.59, "lanes": ["shaker"], "group": "perc"},
+    {"id": "roll", "role": "drums", "enters": 0, "lanes": ["snare"], "roll": true}
+  ],
+  "arrangement": {"most": 9, "groups": {"line": 3, "perc": 2}, "change": 0.72, "swap": 0.48, "thin": 0.53, "evolve": 0.22},
+  "moves": {"sweep": 0.43, "drift": 0.48, "build": 1, "long": 0.28, "brake": 0.84, "stutter": 0.19, "throw": 0.62},
+  "names": {
+    "patterns": [
+      "{place} {cut}",
+      "Pull Up Again",
+      "Missed Your Call",
+      "One More Spin",
+      "Text Me When You Land",
+      "Last Bus Home",
+      "Tell Me Twice",
+      "No Caller ID",
+      "Back for the Bass",
+      "Hold the Line"
+    ],
+    "lists": {
+      "place": [
+        "Bow",
+        "Brixton",
+        "Deptford",
+        "Hackney",
+        "Kilburn",
+        "Peckham",
+        "Dalston",
+        "Camden",
+        "Croydon",
+        "Whitechapel",
+        "Soho",
+        "Barking",
+        "Stratford",
+        "Brockley",
+        "Lewisham",
+        "Bromley"
+      ],
+      "cut": ["Dub", "Rewind", "After Dark", "Rush", "FM", "Special", "Lockoff", "VIP", "Bootleg", "Pressure", "Signal", "B-Side"]
+    }
+  },
+  "progressions": [
+    {"id": "locked", "mood": "one foot on the tonic", "chords": [{"symbol": "i7", "beats": 4}]},
+    {
+      "id": "line",
+      "mood": "lift the fifth over a falling root",
+      "chords": [
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "bVImaj7", "beats": 4},
+        {"symbol": "bIII", "beats": 4},
+        {"symbol": "bVII", "beats": 4}
+      ]
+    },
+    {
+      "id": "hang",
+      "mood": "leave the call unanswered",
+      "chords": [
+        {"symbol": "i7", "beats": 4},
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "iv7", "beats": 4},
+        {"symbol": "bVII", "beats": 4}
+      ]
+    },
+    {
+      "id": "high",
+      "mood": "bass up the stairs",
+      "chords": [
+        {"symbol": "bVImaj7", "beats": 4},
+        {"symbol": "bVII", "beats": 4},
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "i7", "beats": 4}
+      ]
+    },
+    {
+      "id": "please",
+      "mood": "minor plagal turn",
+      "chords": [
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "bIII", "beats": 4},
+        {"symbol": "iv7", "beats": 4},
+        {"symbol": "i7", "beats": 4}
+      ]
+    },
+    {
+      "id": "ghost",
+      "mood": "half-lit return",
+      "chords": [
+        {"symbol": "iv7", "beats": 4},
+        {"symbol": "bVImaj7", "beats": 4},
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "v7", "beats": 4}
+      ]
+    },
+    {
+      "id": "redial",
+      "mood": "answer on the eight",
+      "chords": [
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "i7", "beats": 4},
+        {"symbol": "bVImaj7", "beats": 4},
+        {"symbol": "bVII", "beats": 4},
+        {"symbol": "i9", "beats": 4},
+        {"symbol": "v7", "beats": 4},
+        {"symbol": "iv7", "beats": 4},
+        {"symbol": "bVII", "beats": 4}
+      ]
+    }
+  ],
+  "motifs": [
+    {
+      "id": "boomerang",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.0, "d": 0.5, "deg": 0, "v": 0.9},
+        {"t": 0.75, "d": 1.0, "deg": 0, "v": 1.0, "g": "accent"},
+        {"t": 1.75, "d": 0.5, "deg": 7, "v": 0.9, "g": "slide"},
+        {"t": 2.5, "d": 0.5, "deg": 0, "v": 0.96},
+        {"t": 3.25, "d": 0.5, "deg": 4, "v": 0.79},
+        {"t": 3.75, "d": 0.25, "deg": 2, "v": 0.63},
+        {"t": 4.0, "d": 0.75, "deg": 0, "v": 0.94},
+        {"t": 5.5, "d": 0.75, "deg": 0, "v": 1.0},
+        {"t": 6.25, "d": 0.5, "deg": 4, "v": 0.86, "g": "slide"},
+        {"t": 7.0, "d": 0.5, "deg": 0, "v": 0.95, "g": "accent"},
+        {"t": 7.5, "d": 0.25, "deg": 0, "v": 0.71}
+      ]
+    },
+    {
+      "id": "rebound",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.0, "d": 0.75, "deg": 0, "v": 0.93},
+        {"t": 1.25, "d": 0.25, "deg": 0, "v": 0.71},
+        {"t": 1.5, "d": 1.0, "deg": 0, "v": 1.0, "g": "accent"},
+        {"t": 2.5, "d": 0.5, "deg": 4, "v": 0.88, "g": "slide"},
+        {"t": 3.5, "d": 0.5, "deg": 0, "v": 0.99},
+        {"t": 4.0, "d": 0.5, "deg": 0, "v": 0.92},
+        {"t": 4.75, "d": 0.75, "deg": 7, "v": 0.74},
+        {"t": 5.5, "d": 0.75, "deg": 0, "v": 0.97, "g": "slide"},
+        {"t": 6.5, "d": 0.25, "deg": 2, "v": 0.77},
+        {"t": 6.75, "d": 0.75, "deg": 0, "v": 0.95},
+        {"t": 7.75, "d": 0.25, "deg": 4, "v": 0.72}
+      ]
+    },
+    {
+      "id": "low rider",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.0, "d": 0.5, "deg": 0, "v": 0.95},
+        {"t": 0.75, "d": 0.75, "deg": 4, "v": 0.89},
+        {"t": 1.5, "d": 1.0, "deg": 0, "v": 0.97, "g": "slide"},
+        {"t": 2.75, "d": 0.75, "deg": 0, "v": 0.99, "g": "accent"},
+        {"t": 3.5, "d": 0.25, "deg": 0, "v": 0.68},
+        {"t": 4.0, "d": 1.0, "deg": 0, "v": 0.96},
+        {"t": 5.25, "d": 0.75, "deg": 0, "v": 0.93},
+        {"t": 6.0, "d": 0.5, "deg": 7, "v": 0.84, "g": "slide"},
+        {"t": 6.5, "d": 0.75, "deg": 0, "v": 0.94, "g": "slide"},
+        {"t": 7.5, "d": 0.5, "deg": 0, "v": 0.84}
+      ]
+    },
+    {
+      "id": "elastic",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.0, "d": 1.25, "deg": 0, "v": 1.0},
+        {"t": 1.25, "d": 0.5, "deg": 7, "v": 0.94, "g": "slide"},
+        {"t": 2.0, "d": 0.5, "deg": 0, "v": 0.9},
+        {"t": 2.75, "d": 0.5, "deg": 0, "v": 0.97, "g": "accent"},
+        {"t": 3.5, "d": 0.25, "deg": 4, "v": 0.85},
+        {"t": 4.0, "d": 0.75, "deg": 0, "v": 0.95},
+        {"t": 4.75, "d": 0.75, "deg": 0, "v": 0.85},
+        {"t": 5.75, "d": 0.75, "deg": 4, "v": 0.94},
+        {"t": 6.5, "d": 0.5, "deg": 0, "v": 1.0, "g": "slide"},
+        {"t": 7.25, "d": 0.5, "deg": 0, "v": 0.94, "g": "accent"}
+      ]
+    },
+    {
+      "id": "stairwell",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.0, "d": 0.5, "deg": 0, "v": 0.95},
+        {"t": 0.75, "d": 0.5, "deg": 0, "v": 0.88},
+        {"t": 1.5, "d": 0.5, "deg": 2, "v": 0.9},
+        {"t": 2.0, "d": 0.75, "deg": 4, "v": 0.9, "g": "slide"},
+        {"t": 3.0, "d": 0.5, "deg": 0, "v": 0.98},
+        {"t": 3.5, "d": 0.25, "deg": 0, "v": 0.7},
+        {"t": 4.0, "d": 0.5, "deg": 0, "v": 0.94},
+        {"t": 4.75, "d": 1.0, "deg": 0, "v": 1.0, "g": "accent"},
+        {"t": 5.75, "d": 0.5, "deg": 7, "v": 0.8, "g": "slide"},
+        {"t": 6.25, "d": 0.5, "deg": 4, "v": 0.85},
+        {"t": 7.0, "d": 0.75, "deg": 0, "v": 0.96}
+      ]
+    },
+    {
+      "id": "coin",
+      "role": "arp",
+      "anchor": "key",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.5, "d": 0.25, "deg": 7, "v": 0.87},
+        {"t": 2.25, "d": 0.25, "deg": 4, "v": 0.67},
+        {"t": 4.5, "d": 0.5, "deg": 7, "v": 0.83},
+        {"t": 5.25, "d": 0.25, "deg": 7, "v": 0.46},
+        {"t": 7.5, "d": 0.25, "deg": 3, "v": 0.77}
+      ]
+    },
+    {
+      "id": "drops",
+      "role": "arp",
+      "anchor": "key",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.75, "d": 0.5, "deg": 4, "v": 0.91},
+        {"t": 2.75, "d": 0.25, "deg": 7, "v": 0.59},
+        {"t": 3.5, "d": 0.25, "deg": 4, "v": 0.74},
+        {"t": 5.5, "d": 0.5, "deg": 3, "v": 0.83},
+        {"t": 6.75, "d": 0.25, "deg": 0, "v": 0.78}
+      ]
+    },
+    {
+      "id": "dial",
+      "role": "arp",
+      "anchor": "key",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 1.5, "d": 0.5, "deg": 0, "v": 0.86},
+        {"t": 2.5, "d": 0.25, "deg": 7, "v": 0.7},
+        {"t": 3.75, "d": 0.25, "deg": 7, "v": 0.42},
+        {"t": 4.75, "d": 0.5, "deg": 4, "v": 0.85},
+        {"t": 6.25, "d": 0.25, "deg": 3, "v": 0.55},
+        {"t": 6.5, "d": 0.25, "deg": 4, "v": 0.75}
+      ]
+    },
+    {
+      "id": "bubble",
+      "role": "arp",
+      "anchor": "key",
+      "lengthBeats": 8,
+      "notes": [
+        {"t": 0.25, "d": 0.25, "deg": 3, "v": 0.5},
+        {"t": 0.5, "d": 0.5, "deg": 4, "v": 0.8},
+        {"t": 3.25, "d": 0.5, "deg": 7, "v": 0.77},
+        {"t": 4.5, "d": 0.25, "deg": 4, "v": 0.65},
+        {"t": 5.75, "d": 0.5, "deg": 0, "v": 0.89}
+      ]
+    },
+    {
+      "id": "pull up",
+      "role": "lead",
+      "anchor": "key",
+      "lengthBeats": 16,
+      "notes": [
+        {"t": 0.5, "d": 0.5, "deg": 4, "v": 0.99},
+        {"t": 1.25, "d": 0.25, "deg": 4, "v": 0.83},
+        {"t": 1.75, "d": 0.75, "deg": 6, "v": 0.95},
+        {"t": 2.5, "d": 1.0, "deg": 7, "v": 1.0, "g": "slide"},
+        {"t": 4.5, "d": 0.5, "deg": 4, "v": 0.78},
+        {"t": 5.5, "d": 0.25, "deg": 2, "v": 0.82},
+        {"t": 6.0, "d": 1.0, "deg": 0, "v": 0.98},
+        {"t": 8.5, "d": 0.5, "deg": 4, "v": 0.99},
+        {"t": 9.25, "d": 0.25, "deg": 4, "v": 0.82},
+        {"t": 9.75, "d": 0.75, "deg": 6, "v": 0.94},
+        {"t": 10.5, "d": 1.25, "deg": 7, "v": 1.0, "g": "slide"},
+        {"t": 12.25, "d": 0.25, "deg": 7, "v": 0.68},
+        {"t": 12.5, "d": 0.75, "deg": 6, "v": 0.93},
+        {"t": 13.5, "d": 0.5, "deg": 4, "v": 0.87},
+        {"t": 14.25, "d": 1.25, "deg": 2, "v": 0.99}
+      ]
+    },
+    {
+      "id": "call me",
+      "role": "lead",
+      "anchor": "key",
+      "lengthBeats": 16,
+      "notes": [
+        {"t": 0.5, "d": 0.75, "deg": 4, "v": 1.0},
+        {"t": 1.5, "d": 0.5, "deg": 2, "v": 0.93},
+        {"t": 2.25, "d": 0.25, "deg": 4, "v": 0.68},
+        {"t": 2.5, "d": 1.0, "deg": 4, "v": 0.94},
+        {"t": 4.75, "d": 0.5, "deg": 3, "v": 0.88},
+        {"t": 5.5, "d": 0.5, "deg": 2, "v": 0.91},
+        {"t": 6.0, "d": 1.0, "deg": 0, "v": 0.99, "g": "slide"},
+        {"t": 8.5, "d": 0.75, "deg": 4, "v": 0.97},
+        {"t": 9.5, "d": 0.5, "deg": 2, "v": 0.89},
+        {"t": 10.25, "d": 0.25, "deg": 4, "v": 0.8},
+        {"t": 10.5, "d": 1.0, "deg": 6, "v": 0.95},
+        {"t": 11.75, "d": 0.5, "deg": 7, "v": 0.99},
+        {"t": 12.75, "d": 0.25, "deg": 6, "v": 0.72},
+        {"t": 13.5, "d": 1.25, "deg": 4, "v": 0.97}
+      ]
+    },
+    {
+      "id": "stay",
+      "role": "lead",
+      "anchor": "key",
+      "lengthBeats": 16,
+      "notes": [
+        {"t": 0.0, "d": 1.25, "deg": 7, "v": 0.98},
+        {"t": 1.5, "d": 0.25, "deg": 7, "v": 0.77},
+        {"t": 2.25, "d": 0.75, "deg": 6, "v": 0.97},
+        {"t": 3.0, "d": 0.5, "deg": 4, "v": 0.84, "g": "slide"},
+        {"t": 4.75, "d": 0.5, "deg": 2, "v": 0.87},
+        {"t": 5.5, "d": 1.25, "deg": 4, "v": 0.99},
+        {"t": 8.0, "d": 1.25, "deg": 7, "v": 0.98},
+        {"t": 9.5, "d": 0.25, "deg": 7, "v": 0.82},
+        {"t": 10.25, "d": 0.75, "deg": 6, "v": 0.98},
+        {"t": 11.0, "d": 0.5, "deg": 4, "v": 0.88, "g": "slide"},
+        {"t": 12.5, "d": 0.75, "deg": 3, "v": 0.88},
+        {"t": 13.5, "d": 0.5, "deg": 2, "v": 0.88},
+        {"t": 14.25, "d": 1.25, "deg": 0, "v": 0.99}
+      ]
+    },
+    {
+      "id": "answer",
+      "role": "lead",
+      "anchor": "key",
+      "lengthBeats": 16,
+      "notes": [
+        {"t": 0.5, "d": 0.25, "deg": 2, "v": 0.72},
+        {"t": 0.75, "d": 0.5, "deg": 2, "v": 0.94},
+        {"t": 1.5, "d": 0.75, "deg": 4, "v": 0.98},
+        {"t": 2.25, "d": 1.25, "deg": 7, "v": 1.0, "g": "slide"},
+        {"t": 4.0, "d": 0.5, "deg": 6, "v": 0.87},
+        {"t": 4.75, "d": 0.25, "deg": 4, "v": 0.78},
+        {"t": 5.5, "d": 1.0, "deg": 4, "v": 0.96},
+        {"t": 8.5, "d": 0.25, "deg": 2, "v": 0.68},
+        {"t": 8.75, "d": 0.5, "deg": 2, "v": 0.92},
+        {"t": 9.5, "d": 0.75, "deg": 4, "v": 0.99},
+        {"t": 10.25, "d": 0.75, "deg": 6, "v": 0.97, "g": "slide"},
+        {"t": 11.5, "d": 0.5, "deg": 4, "v": 0.77},
+        {"t": 12.75, "d": 0.5, "deg": 3, "v": 0.94},
+        {"t": 13.5, "d": 0.5, "deg": 2, "v": 0.89},
+        {"t": 14.0, "d": 1.5, "deg": 0, "v": 0.99, "g": "slide"}
+      ]
+    }
+  ],
+  "melody": {"density": 0.48, "low": 55, "high": 77, "phraseBars": 8, "stepwise": 0.9, "restProbability": 0, "ornament": 0},
+  "comping": [
+    {
+      "id": "lift",
+      "role": "pad",
+      "voicing": "close",
+      "lengthBeats": 8,
+      "strum": 0.032,
+      "hits": [{"t": 0.0, "d": 3.75, "v": 0.88}, {"t": 4.0, "d": 3.75, "v": 0.83}]
+    },
+    {
+      "id": "bloom",
+      "role": "pad",
+      "voicing": "open",
+      "lengthBeats": 8,
+      "strum": 0.032,
+      "hits": [{"t": 0.5, "d": 3.25, "v": 0.85}, {"t": 4.0, "d": 3.5, "v": 0.91}]
+    },
+    {
+      "id": "side door",
+      "role": "comp",
+      "voicing": "close",
+      "lengthBeats": 8,
+      "strum": 0.007,
+      "hits": [
+        {"t": 0.75, "d": 0.5, "v": 0.97},
+        {"t": 2.5, "d": 0.25, "v": 0.77},
+        {"t": 3.5, "d": 0.25, "v": 0.65},
+        {"t": 4.25, "d": 0.5, "v": 0.88},
+        {"t": 5.75, "d": 0.25, "v": 0.67},
+        {"t": 6.5, "d": 0.75, "v": 1.0}
+      ]
+    },
+    {
+      "id": "plead",
+      "role": "comp",
+      "voicing": "shell",
+      "lengthBeats": 8,
+      "strum": 0.007,
+      "hits": [
+        {"t": 0.5, "d": 0.5, "v": 0.92},
+        {"t": 1.75, "d": 0.25, "v": 0.74},
+        {"t": 2.75, "d": 0.5, "v": 0.89},
+        {"t": 4.5, "d": 0.5, "v": 0.94},
+        {"t": 5.25, "d": 0.25, "v": 0.62},
+        {"t": 6.75, "d": 0.5, "v": 0.95},
+        {"t": 7.5, "d": 0.25, "v": 0.73}
+      ]
+    },
+    {
+      "id": "in thirds",
+      "role": "comp",
+      "voicing": "triad",
+      "lengthBeats": 8,
+      "strum": 0.007,
+      "hits": [
+        {"t": 0.25, "d": 0.25, "v": 0.65},
+        {"t": 1.5, "d": 0.75, "v": 0.93},
+        {"t": 3.25, "d": 0.5, "v": 0.89},
+        {"t": 4.75, "d": 0.5, "v": 0.96},
+        {"t": 6.5, "d": 0.25, "v": 0.72},
+        {"t": 7.25, "d": 0.5, "v": 0.92}
+      ]
+    },
+    {
+      "id": "upstairs",
+      "role": "comp",
+      "voicing": "close",
+      "lengthBeats": 8,
+      "strum": 0.007,
+      "hits": [
+        {"t": 1.5, "d": 0.5, "v": 0.92},
+        {"t": 2.75, "d": 0.25, "v": 0.72},
+        {"t": 3.5, "d": 0.25, "v": 0.68},
+        {"t": 4.5, "d": 0.5, "v": 0.88},
+        {"t": 6.25, "d": 0.5, "v": 0.95},
+        {"t": 7.5, "d": 0.25, "v": 0.7}
+      ]
+    }
+  ],
+  "drums": [
+    {
+      "id": "unlisted",
+      "kind": "groove",
+      "intensity": 0.18,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X........X......",
+        "clap": "....x.......x...",
+        "closedHat": "..x..o....x..o..",
+        "openHat": "......x.......x.",
+        "rim": "...o...........x",
+        "tomLow": "",
+        "tomHigh": "",
+        "shaker": "",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "wrong foot",
+      "kind": "groove",
+      "intensity": 0.36,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X.....X...x.....",
+        "clap": "....x.......x...",
+        "closedHat": "o.xx.o..x.ox.o..",
+        "openHat": "......X.......x.",
+        "rim": "...x.....o.....x",
+        "tomLow": ".......o........",
+        "tomHigh": "...........x....",
+        "shaker": "o..x...xo..x...x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "backseat",
+      "kind": "groove",
+      "intensity": 0.49,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X......x..X.....",
+        "clap": "....x......ox...",
+        "closedHat": "x..o.o.x..xx.o..",
+        "openHat": "..X...x.......X.",
+        "rim": ".....x...o.....x",
+        "tomLow": "......x.......o.",
+        "tomHigh": "...o.........x..",
+        "shaker": "..x....x..o....x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "crooked",
+      "kind": "groove",
+      "intensity": 0.61,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X..x.....X....x.",
+        "clap": "....x..o....x...",
+        "closedHat": "o.x..o.xx..o.o.x",
+        "openHat": "......X...x...X.",
+        "rim": "...x...o...x.o..",
+        "tomLow": ".......x..o.....",
+        "tomHigh": ".....o.......x..",
+        "shaker": "o..x..o.o..x...x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "lean",
+      "kind": "groove",
+      "intensity": 0.68,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X.....X...X....x",
+        "clap": "....x....o..x...",
+        "closedHat": "..Xx.o.xo.xo..xx",
+        "openHat": "......X.........",
+        "rim": "...o.x.....x.o..",
+        "tomLow": "...o....x.....o.",
+        "tomHigh": ".......x.....x..",
+        "shaker": "o..x...x.o.x...x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "pressure",
+      "kind": "groove",
+      "intensity": 0.76,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X...X...X...X...",
+        "clap": "....x.......x..o",
+        "closedHat": "o..x.ox....x.o.o",
+        "openHat": "..X.......X...x.",
+        "rim": "...x...o.x.....x",
+        "tomLow": "......x....o....",
+        "tomHigh": "...o.....x...x..",
+        "shaker": "..x....xo.x....x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "redline",
+      "kind": "groove",
+      "intensity": 0.88,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X...X...X..oX...",
+        "clap": "....x..o....x...",
+        "closedHat": "x..x.o.x.o.x.ox.",
+        "openHat": "..X...x...X.....",
+        "rim": "...x.o.....x.x..",
+        "tomLow": ".......x......o.",
+        "tomHigh": "...x.....o...x..",
+        "shaker": "o..x..oxo..x...x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "overdrive",
+      "kind": "groove",
+      "intensity": 1,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X...X...X...X..x",
+        "clap": "....x....o..x...",
+        "closedHat": "o..x.oxx...x.o.x",
+        "openHat": "..X.......X...X.",
+        "rim": "...o...x.x.....x",
+        "tomLow": "...o..x.......o.",
+        "tomHigh": ".........x.x....",
+        "shaker": "o.xx...xo.xx...x",
+        "ride": "",
+        "snare": "",
+        "crash": ""
+      }
+    },
+    {
+      "id": "cutaway",
+      "kind": "fill",
+      "intensity": 0.5,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X.....x..X......",
+        "clap": "....x.......x..x",
+        "closedHat": "o..x.o.x...o..x.",
+        "openHat": "..x...x.........",
+        "rim": "...o.....x.....x",
+        "tomLow": "...........x..x.",
+        "tomHigh": "......o..x......",
+        "shaker": "...x...x...x....",
+        "ride": "",
+        "snare": "",
+        "crash": "X..............."
+      }
+    },
+    {
+      "id": "last train",
+      "kind": "fill",
+      "intensity": 0.94,
+      "stepsPerBeat": 4,
+      "lanes": {
+        "kick": "X...X...X.x....x",
+        "clap": "....x.....o.x.x.",
+        "closedHat": "o..x.o.x..xx....",
+        "openHat": "..x...x.........",
+        "rim": "...x...o...x.x..",
+        "tomLow": "..........o...X.",
+        "tomHigh": "........x..x....",
+        "shaker": "...x...x...x..o.",
+        "ride": "",
+        "snare": "",
+        "crash": "X..............."
+      }
+    }
+  ],
+  "synthKit": {
+    "kick": {
+      "f0": 189,
+      "f1": 51,
+      "sweep": 0.021,
+      "decay": 0.124,
+      "drive": 2.28,
+      "click": 0.42,
+      "sub": {"level": 0.56, "decay": 0.113}
+    },
+    "snare": {"tone": 223, "toneDecay": 0.033, "noiseDecay": 0.058, "noiseHp": 1720, "mix": 0.62},
+    "hatScale": 1.04,
+    "hatDecay": 0.022,
+    "hat": {"tone": 8270, "q": 1.21, "hp": 6460, "decay": 0.023, "open": 0.123, "metal": 0.32},
+    "clap": {"tone": 1320, "q": 1.24, "bursts": 3, "decay": 0.078},
+    "perc": [
+      {
+        "lane": "rim",
+        "freq": 615,
+        "bend": 8,
+        "sweep": 0.004,
+        "decay": 0.026,
+        "fm": {"ratio": 2.73, "amount": 2.1},
+        "noise": 0.23,
+        "pan": 0.29,
+        "level": 0.41
+      },
+      {
+        "lane": "tomLow",
+        "freq": 165,
+        "bend": 7,
+        "sweep": 0.014,
+        "decay": 0.082,
+        "tuned": true,
+        "noise": 0.12,
+        "pan": -0.19,
+        "level": 0.54
+      },
+      {
+        "lane": "tomHigh",
+        "freq": 330,
+        "bend": 5,
+        "sweep": 0.009,
+        "decay": 0.059,
+        "tuned": true,
+        "fm": {"ratio": 3, "amount": 1.18},
+        "noise": 0.14,
+        "pan": 0.21,
+        "level": 0.44
+      }
+    ]
+  },
+  "patches": [
+    {
+      "id": "rubber",
+      "osc": {"wave": "sine", "voices": 1, "detune": 0, "fm": {"ratio": 1, "amount": 1.5, "decay": 0.162}},
+      "filter": {"type": "low", "cutoff": 214, "q": 1.48, "keytrack": 1.9, "env": 790, "a": 0.009, "d": 0.139, "s": 0.06, "r": 0.037},
+      "amp": {"a": 0.004, "d": 0.19, "s": 0.81, "r": 0.039},
+      "level": 0.62,
+      "drive": 2.12,
+      "glide": 0.041,
+      "accent": {"cutoff": 1640, "q": 1.2},
+      "mod": [
+        {"target": "cutoff", "beats": 0.75, "depth": 1.22, "phase": 0.55, "shape": "sine"},
+        {"target": "cutoff", "beats": 13, "depth": 0.53, "phase": 0, "shape": "sine"}
+      ]
+    },
+    {
+      "id": "mouth",
+      "osc": {"wave": "saw", "voices": 1, "detune": 0},
+      "filter": {"type": "low", "cutoff": 480, "q": 0.76, "keytrack": 0.8, "env": 1480, "a": 0.014, "d": 0.14, "s": 0.2, "r": 0.068},
+      "amp": {"a": 0.009, "d": 0.155, "s": 0.76, "r": 0.078},
+      "level": 0.089,
+      "glide": 0.032,
+      "hp": 322,
+      "breath": 0.041,
+      "scoop": -92,
+      "vibrato": {"rate": 5.8, "depth": 26, "delay": 0.08},
+      "formants": [
+        {"freq": 368, "q": 4.6, "gain": 0.76, "sweep": {"to": 818, "seconds": 0.078}},
+        {"freq": 1000, "q": 6.5, "gain": 0.62, "sweep": {"to": 1550, "seconds": 0.091}},
+        {"freq": 2910, "q": 8.3, "gain": 0.48, "sweep": {"to": 2670, "seconds": 0.102}}
+      ],
+      "mod": [{"target": "pan", "beats": 6, "depth": 0.12, "phase": 0, "shape": "sine"}]
+    },
+    {
+      "id": "skank",
+      "osc": {"wave": "sine", "voices": 3, "detune": 5, "spread": 0.57, "fm": {"ratio": 2, "amount": 1.72, "decay": 0.076}},
+      "filter": {"type": "low", "cutoff": 1270, "q": 0.77, "keytrack": 1.1, "env": 3600, "a": 0.003, "d": 0.11, "s": 0.29, "r": 0.085},
+      "amp": {"a": 0.003, "d": 0.15, "s": 0.35, "r": 0.091},
+      "level": 0.154,
+      "hp": 265,
+      "drive": 0.35,
+      "mod": [{"target": "cutoff", "beats": 12, "depth": 0.42, "phase": 0, "shape": "sine"}]
+    },
+    {
+      "id": "glass",
+      "osc": {"wave": "sine", "voices": 1, "detune": 0, "fm": {"ratio": 3.01, "amount": 2.37, "decay": 0.042}},
+      "filter": {"type": "low", "cutoff": 2400, "q": 0.67, "keytrack": 1.4, "env": 3900, "a": 0.002, "d": 0.12, "s": 0.23, "r": 0.165},
+      "amp": {"a": 0.002, "d": 0.143, "s": 0.05, "r": 0.181},
+      "level": 0.38,
+      "hp": 490,
+      "mod": [
+        {"target": "pan", "beats": 5, "depth": 0.53, "phase": 0, "shape": "sine"},
+        {"target": "cutoff", "beats": 9, "depth": 0.56, "phase": 0, "shape": "sine"}
+      ]
+    },
+    {
+      "id": "halo",
+      "osc": {"wave": "pulse", "voices": 5, "detune": 12, "pw": 0.32, "spread": 0.87},
+      "filter": {"type": "low", "cutoff": 660, "q": 0.74, "keytrack": 1.3, "env": 1730, "a": 0.28, "d": 0.65, "s": 0.38, "r": 0.68},
+      "amp": {"a": 0.16, "d": 0.74, "s": 0.65, "r": 0.64},
+      "level": 0.134,
+      "hp": 318,
+      "mod": [
+        {"target": "pw", "beats": 7, "depth": 0.134, "phase": 0, "shape": "sine"},
+        {"target": "cutoff", "beats": 24, "depth": 0.78, "phase": 0, "shape": "sine"},
+        {"target": "amp", "beats": 1, "depth": 0.28, "phase": 0.72, "shape": "sine"}
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "night bus",
+      "sections": [
+        {"label": "in", "bars": 16, "intensity": 0.3, "roles": ["drums", "bass", "arp"], "progression": "locked"},
+        {"label": "skip", "bars": 16, "intensity": 0.56, "roles": ["drums", "bass", "arp", "comp"], "progression": "hang"},
+        {"label": "signal", "bars": 16, "intensity": 0.74, "roles": ["drums", "bass", "arp", "lead", "comp", "pad"], "progression": "line"},
+        {"label": "air", "bars": 16, "intensity": 0.5, "roles": ["lead", "pad", "comp"], "progression": "high"},
+        {"label": "signal", "bars": 32, "intensity": 1, "roles": ["drums", "bass", "arp", "lead", "comp"], "progression": "line"},
+        {"label": "dub", "bars": 16, "intensity": 0.79, "roles": ["drums", "bass", "arp", "comp"], "progression": "locked"},
+        {"label": "out", "bars": 16, "intensity": 0.3, "roles": ["drums", "bass", "arp"], "progression": "locked"}
+      ]
+    },
+    {
+      "id": "rewind",
+      "sections": [
+        {"label": "in", "bars": 16, "intensity": 0.3, "roles": ["drums", "bass", "arp"], "progression": "locked"},
+        {"label": "dial", "bars": 16, "intensity": 0.63, "roles": ["drums", "bass", "arp", "lead", "comp"], "progression": "locked"},
+        {"label": "air", "bars": 16, "intensity": 0.53, "roles": ["lead", "pad", "comp"], "progression": "ghost"},
+        {"label": "rush", "bars": 16, "intensity": 1, "roles": ["drums", "bass", "arp", "lead", "comp", "pad"], "progression": "please"},
+        {"label": "skip", "bars": 16, "intensity": 0.7, "roles": ["drums", "bass", "arp", "comp"], "progression": "hang"},
+        {"label": "air", "bars": 16, "intensity": 0.53, "roles": ["lead", "pad", "comp"], "progression": "ghost"},
+        {"label": "rush", "bars": 16, "intensity": 1, "roles": ["drums", "bass", "arp", "lead", "comp", "pad"], "progression": "please"},
+        {"label": "vip", "bars": 16, "intensity": 0.84, "roles": ["drums", "bass", "arp", "comp"], "progression": "high"},
+        {"label": "out", "bars": 16, "intensity": 0.3, "roles": ["drums", "bass", "arp"], "progression": "locked"}
+      ]
+    },
+    {
+      "id": "white label",
+      "sections": [
+        {"label": "in", "bars": 16, "intensity": 0.3, "roles": ["drums", "bass", "arp"], "progression": "locked"},
+        {"label": "skip", "bars": 16, "intensity": 0.54, "roles": ["drums", "bass", "arp", "comp"], "progression": "please"},
+        {"label": "call", "bars": 32, "intensity": 0.77, "roles": ["drums", "bass", "arp", "lead", "comp", "pad"], "progression": "redial"},
+        {"label": "hush", "bars": 16, "intensity": 0.54, "roles": ["lead", "pad"], "progression": "line"},
+        {"label": "reload", "bars": 16, "intensity": 1, "roles": ["drums", "bass", "arp", "lead", "comp"], "progression": "locked"},
+        {"label": "call", "bars": 16, "intensity": 0.81, "roles": ["drums", "bass", "arp", "lead", "comp", "pad"], "progression": "redial"},
+        {"label": "dub", "bars": 16, "intensity": 0.78, "roles": ["drums", "bass", "arp", "comp"], "progression": "hang"},
+        {"label": "out", "bars": 16, "intensity": 0.3, "roles": ["drums", "bass", "arp"], "progression": "locked"}
+      ]
+    }
+  ]
+}
