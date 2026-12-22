@@ -73,6 +73,7 @@ interface PlannedSection {
   startBar: number;
   intensity: number;
   roles: Role[];
+  hocket?: string;
   pass: number;
   transpose: number;
   material: Material;
@@ -126,6 +127,7 @@ export class Piece {
   private readonly overridden = new Set<Role>();
   private readonly memory: PartMemory = newMemory();
   private readonly bodyBars: number;
+  private readonly beatGroups: readonly number[] | undefined;
   private readonly expression: Expression;
   private readonly set: boolean;
   /** The style's parts; undefined for a style without, which is one part per role. */
@@ -157,6 +159,7 @@ export class Piece {
     this.expression = opts.expression ?? {};
     this.set = opts.frame === "set";
     const c = this.corpus;
+    this.beatGroups = c.compound ? Array(c.beatsPerBar / 1.5).fill(1.5) : c.beatGroups;
     this.parts = c.parts?.length ? c.parts : undefined;
     for (const inst of c.instruments) this.instruments.set(inst.role, inst);
 
@@ -213,7 +216,7 @@ export class Piece {
       let roles = [...s.roles];
       let intensity = s.intensity;
       if (pass > 0 && !FRAME_LABELS.test(s.label)) {
-        roles = this.varyRoles(roles, vary);
+        roles = this.varyRoles(roles, vary, s.hocket);
         intensity = clamp01(intensity + vary.float(-0.08, 0.12));
       }
       if (opts.lift) intensity = clamp01(intensity + opts.lift);
@@ -234,6 +237,7 @@ export class Piece {
         startBar: bar,
         intensity,
         roles,
+        hocket: s.hocket,
         pass,
         transpose,
         material,
@@ -369,9 +373,9 @@ export class Piece {
   }
 
   /** Small orchestration changes on repeats so passes don't sound identical. */
-  private varyRoles(roles: Role[], rng: Rng): Role[] {
+  private varyRoles(roles: Role[], rng: Rng, hocket?: string): Role[] {
     const out = roles.slice();
-    const optional: Role[] = ["counter", "arp", "pad", "comp"];
+    const optional: Role[] = hocket ? ["pad", "comp"] : ["counter", "arp", "pad", "comp"];
     if (rng.chance(0.35)) {
       const droppable = out.filter((r) => optional.includes(r));
       if (droppable.length && out.length > 2) out.splice(out.indexOf(rng.pick(droppable)), 1);
@@ -414,6 +418,7 @@ export class Piece {
     const section = this.sectionAt(barInPiece);
     const last = this.sections[this.sections.length - 1]!;
     const info: BarInfo = {
+      ...(c.compound && { compound: true }),
       pieceIndex: this.index,
       pieceSeed: this.seed,
       styleId: this.style.id,
@@ -445,7 +450,7 @@ export class Piece {
         mode: this.mode,
         harmony: section.harmony,
         beatsPerBar: bpb,
-        beatGroups: c.beatGroups,
+        beatGroups: this.beatGroups,
         barStart,
         barInSection,
         sectionBars: section.bars,
@@ -473,6 +478,8 @@ export class Piece {
         }
       } else {
         for (const role of section.roles) {
+          // The arp writer supplies both halves of a hocket.
+          if (section.hocket && role === "counter") continue;
           const instrument = this.instruments.get(role);
           if (!instrument) continue;
           notes.push(...this.renderRole(role, context(role, instrument), section));
@@ -554,7 +561,22 @@ export class Piece {
         if (!motifs.length) return [];
         const alt = motifs[1] && ctx.barInSection % 8 >= 6 && this.rng.fork(`alt:${section.index}:${role}`).chance(0.6);
         const motif = alt ? motifs[1]! : motifs[0]!;
-        return writeOstinato(ctx, motif, melodicRange(role, ctx.instrument.octave, this.corpus.melody));
+        const rules = this.corpus.melody;
+        const notes = writeOstinato(ctx, motif, melodicRange(role, ctx.instrument.octave, rules));
+        if (role === "arp" && section.hocket) {
+          // Assign attacks before swing and jitter. A handoff preserves the pitch
+          // class even when the second player sits in a different octave.
+          const [low, high] = melodicRange("counter", this.instruments.get("counter")!.octave, rules);
+          const steps = section.hocket.length / ctx.beatsPerBar;
+          const hand = Math.floor(ctx.barInSection / rules.phraseBars) % 2 ? "a" : "c";
+          for (const n of notes) {
+            if (section.hocket[Math.floor(n.beat * steps + 1e-9)] !== hand) continue;
+            n.role = "counter";
+            n.ch = CHANNELS.counter;
+            n.key = foldIntoRange(n.key, low, high);
+          }
+        }
+        return notes;
       }
       case "pad":
       case "comp": {

@@ -154,6 +154,14 @@ Object.assign(PRESETS, {
     duck: { depth: { pad: 0.22, comp: 0.1 }, release: 0.18 },
     highpass: { lead: 160, counter: 140, arp: 180, comp: 140, pad: 200 },
   },
+  // Keep the two hands close and distinct. The lead gets a dotted-quarter echo.
+  lantern_current: {
+    reverb: { seconds: 2.15, predelay: 0.032, bright: 0.38, send: { lead: 0.31, counter: 0.18, arp: 0.16, comp: 0.14, pad: 0.4, drums: 0.07 } },
+    delay: { beats: 1.5, feedback: 0.27, send: { lead: 0.19, comp: 0.08 } },
+    chorus: ["pad"],
+    duck: { depth: { pad: 0.17, comp: 0.08 }, release: 0.16 },
+    highpass: { lead: 160, counter: 145, arp: 120, comp: 110, pad: 185 },
+  },
   // DJ Claudia. A dark room: dotted-eighth echoes on the stab and the bleep, everything breathing with the kick.
   minimal_techno: {
     reverb: { seconds: 2.4, predelay: 0.02, bright: 0.35, send: { arp: 0.22, comp: 0.3, pad: 0.4, drums: 0.05 } },

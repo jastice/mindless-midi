@@ -85,6 +85,48 @@ for (const style of styles) {
   });
 }
 
+test("a hocket shares one ostinato, exchanging hands every phrase before humanization", () => {
+  const style = styles.find((s) => s.id === "lantern_current")!;
+  const hocket = "accaacacacca";
+  const section = { label: "test", bars: 8, intensity: 0.7 };
+  const piece = (split: boolean) => new Piece({
+    ...style,
+    corpus: {
+      ...style.corpus,
+      forms: [{ id: "test", sections: [split
+        ? { ...section, roles: ["counter", "arp"], hocket }
+        : { ...section, roles: ["arp"] }] }],
+    },
+  }, "hands", 0);
+  const solo = piece(false);
+  const duet = piece(true);
+  const muted = piece(true);
+  for (let b = 0; b < 8; b++) {
+    const line = solo.renderBar(b, b).notes;
+    const shared = duet.renderBar(b, b).notes;
+    assert.equal(shared.length, line.length);
+    assert.equal(new Set(shared.map((n) => n.role)).size, 2);
+    shared.forEach((n, i) => {
+      const original = line[i]!;
+      const counter = hocket[Math.round(original.beat * 2)] === (b < 4 ? "c" : "a");
+      assert.equal(n.role, counter ? "counter" : "arp");
+      assert.equal(n.ch, CHANNELS[n.role]);
+      assert.equal(n.key % 12, original.key % 12);
+      assert.deepEqual([n.beat, n.dur, n.vel], [original.beat, original.dur, original.vel]);
+    });
+    assert.deepEqual(muted.renderBar(b, b, new Set(["arp"])).notes, shared.filter((n) => n.role === "counter"));
+  }
+});
+
+test("Lantern Current exports 12/8 with a dotted-quarter click on the same quarter-note clock", () => {
+  const style = styles.find((s) => s.id === "lantern_current")!;
+  const bar = new Conductor([style], "RIVER").nextBar();
+  assert.equal(bar.beats, 6);
+  assert.equal(bar.info.compound, true);
+  const midi = Buffer.from(barsToMidi([bar]));
+  assert.ok(midi.includes(Buffer.from([0xff, 0x58, 4, 12, 3, 36, 8])));
+});
+
 test("pieces stay within the target length", () => {
   const c = new Conductor(styles, "length-test");
   let pieceStart = 0;

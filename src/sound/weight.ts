@@ -54,6 +54,7 @@ const TIERS: Record<string, Weight> = {
   pull_up: { ...HARD, kickDrive: 1.9, bassDrive: 1.1, crush: 0.36, thump: 1.5 },
   // Tokyo Fusion: warm, clean 80s studio kit and smooth articulate fusion bass (no harsh overdrive).
   tokyo_fusion: { ...SOFT, kickDrive: 0.75, bassDrive: 0.55, crush: 0.12, thump: 1.2 },
+  lantern_current: { ...SOFT, kickDrive: 0.9, bassDrive: 0.72, crush: 0.16 },
   jazz_trio: SOFT, minimalist: SOFT, baroque: SOFT, celtic: SOFT, musette: SOFT, midnight_platform: SOFT, bossa_nova: SOFT,
 };
 

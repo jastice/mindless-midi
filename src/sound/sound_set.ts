@@ -12,7 +12,7 @@ export interface SoundSet {
   kit?: Kit;
 }
 
-/** A style's declared sounds. Undefined for a style with none, which is every style of Mindless Midi and Mighty Midi. */
+/** A style's declared sounds. Undefined for styles using only stock voices and kits. */
 export function styleSound(corpus: { patches?: (Patch & { id: string })[] | undefined; synthKit?: Kit | undefined }): SoundSet | undefined {
   if (!corpus.patches?.length && !corpus.synthKit) return undefined;
   return {

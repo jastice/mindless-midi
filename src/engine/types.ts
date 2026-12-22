@@ -61,6 +61,8 @@ export type ControlEvent =
   | { beat: number; kind: "gain"; value: number };
 
 export interface BarInfo {
+  /** Count dotted quarters and notate the bar in eighths. Times still use quarter notes. */
+  compound?: boolean;
   pieceIndex: number;
   pieceSeed: string;
   styleId: string;

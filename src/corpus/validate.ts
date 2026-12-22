@@ -170,6 +170,9 @@ export function validateCorpus(input: unknown): ValidationResult {
   const warnings: string[] = [];
   const bpb = c.beatsPerBar;
 
+  if (c.compound && (bpb % 3 || c.beatGroups)) {
+    errors.push("compound: use a multiple of three quarter notes per bar and omit beatGroups");
+  }
   if (c.beatGroups && c.beatGroups.reduce((sum, beats) => sum + beats, 0) !== bpb) {
     errors.push(`beatGroups: must sum to beatsPerBar (${bpb})`);
   }
@@ -256,7 +259,8 @@ export function validateCorpus(input: unknown): ValidationResult {
 
   const needs: Record<Role, () => boolean> = {
     lead: () => c.motifs.some((m) => m.role === "lead"),
-    counter: () => c.motifs.some((m) => m.role === "counter" || m.role === "lead"),
+    counter: () => c.motifs.some((m) => m.role === "counter" || m.role === "lead")
+      || c.forms.every((f) => f.sections.every((s) => !s.roles.includes("counter") || s.hocket)),
     arp: () => c.motifs.some((m) => m.role === "arp"),
     bass: () => c.motifs.some((m) => m.role === "bass"),
     pad: () => c.comping.some((p) => p.role === "pad"),
@@ -282,6 +286,13 @@ export function validateCorpus(input: unknown): ValidationResult {
       formRoles.add(inst.role);
     });
     f.sections.forEach((s, j) => {
+      if (s.hocket) {
+        const where = `forms[${i}].sections[${j}].hocket`;
+        if (c.parts) errors.push(`${where}: hocket is for styles without parts`);
+        if (!s.roles.includes("arp") || !s.roles.includes("counter")) errors.push(`${where}: needs both arp and counter roles`);
+        if (s.hocket.length % bpb !== 0) errors.push(`${where}: use a whole number of steps per beat`);
+        if (!s.hocket.includes("a") || !s.hocket.includes("c")) errors.push(`${where}: give notes to both a and c`);
+      }
       if (s.progression !== undefined && !c.progressions.some((p) => p.id === s.progression)) {
         errors.push(`forms[${i}].sections[${j}]: unknown progression "${s.progression}"`);
       }

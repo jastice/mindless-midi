@@ -429,9 +429,10 @@ async function main(): Promise<void> {
     persist();
     nowStyle.textContent = i.styleTitle;
     nowStyle.style.setProperty("--swatch", byId.get(i.styleId)?.color ?? "");
+    const meter = i.compound ? `${tb.bar.beats * 2}/8` : `${tb.bar.beats}/4`;
     meta.textContent = i.gap
       ? "next piece coming up"
-      : `${i.area ? `${i.area} · ` : ""}${i.keyName} · ${tb.bar.beats}/4 · ${tb.bar.bpm} bpm${player.playing ? "" : " · paused"}`;
+      : `${i.area ? `${i.area} · ` : ""}${i.keyName} · ${meter} · ${tb.bar.bpm} bpm${player.playing ? "" : " · paused"}`;
     $("prog-piece").textContent = `Piece ${i.pieceIndex + 1}`;
     if (picked < 0) $("prog-where").textContent = i.gap ? "" : `${i.section} · bar ${i.barInPiece + 1} of ${i.pieceBars}`;
     const tonic = i.tonic;

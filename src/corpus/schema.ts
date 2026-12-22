@@ -145,6 +145,9 @@ export const Section = z.object({
   bars: z.number().int().min(1).max(32),
   intensity: unit,
   roles: z.array(z.enum(ROLES)).min(1).describe("Which instruments play in this section."),
+  hocket: z.string().regex(/^[ac]+$/).optional().describe(
+    "Share the arp line between arp (a) and counter (c) instead of writing a separate countermelody. One bar of equal subdivisions, e.g. 'accaacac' for 8ths in 4/4. Players swap every melody phrase. Requires both roles, without parts.",
+  ),
   progression: z
     .string()
     .optional()
@@ -280,6 +283,7 @@ export const StyleCorpus = z.object({
   description: z.string().describe("One or two evocative sentences shown in the UI."),
   tempo: z.object({ min: z.number().min(40).max(220), max: z.number().min(40).max(220) }).describe("BPM range."),
   beatsPerBar: z.number().int().min(2).max(9),
+  compound: z.boolean().optional().describe("Count dotted quarters and display eighths (e.g. 6 beatsPerBar gives 12/8). Tempo and all pattern times still use quarter notes."),
   beatGroups: z.array(z.number().int().positive()).min(1).optional()
     .describe("Optional beat grouping within each bar, e.g. [3, 2] for 5/4, [2, 2, 3] for 7/4, or [2, 2, 2, 3] for 9/8. Must sum to beatsPerBar. Melodies treat the start of each group as a strong beat."),
   swing: unit.describe("0 = straight; 1 = full triplet swing."),

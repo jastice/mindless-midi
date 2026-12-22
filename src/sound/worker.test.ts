@@ -199,6 +199,8 @@ const GOLDEN: Record<string, string> = {
   "jazz_trio/samples/weighted": "61cf36df163a2fc8:0.0162,0.0162,0.0240,0.0234,0.0226,0.0202,0.0224,0.0217",
   "tokyo_fusion/synth/plain": "368f8870cf7baec7:0.0240,0.0245,0.0231,0.0304,0.0261,0.0241,0.0235,0.0239",
   "tokyo_fusion/synth/weighted": "368f8870cf7baec7:0.0201,0.0243,0.0234,0.0335,0.0336,0.0328,0.0325,0.0319",
+  "lantern_current/synth/plain": "d3408f221703d395:0.0117,0.0091,0.0279,0.0148,0.0143,0.0154,0.0155,0.0154",
+  "lantern_current/synth/weighted": "d3408f221703d395:0.0105,0.0112,0.0215,0.0214,0.0206,0.0222,0.0215,0.0220",
 };
 
 test("the worker streams what it did for every shipped style, plain and weighted, synth and samples", async () => {

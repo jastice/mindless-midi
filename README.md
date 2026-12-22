@@ -5,13 +5,13 @@ Vibes, Retro Games, Lo-fi Hip Hop, Jazz Piano Trio, Minimalist Piano, Monkey
 Island Vibes, Electro Swing, Synthwave, Bossa Nova, 70s Funk, Spaghetti
 Western, Celtic Tavern, Café Musette, Liquid Drum & Bass, Castlevania Vibes,
 16-bit JRPG, Mirrorball Disco, Baroque Court, Orbital Glass, Midnight Platform,
-Courtyard Nine, Low Log, Tokyo Fusion) and it plays forever, never repeating, without streaming anything: every note
+Courtyard Nine, Low Log, Tokyo Fusion, Lantern Current) and it plays forever, never repeating, without streaming anything: every note
 is arranged and synthesized live in the
 page.
 
 **Live:** https://mindless-midi.trurl.systems/ (the old GitHub Pages address redirects here)
 
-- **LLM-seeded.** Claude, Astra, Grok, and Neon author each style's checked-in *corpus*: chord
+- **LLM-seeded.** Claude, Astra, Grok, Neon, and Codex author each style's checked-in *corpus*: chord
   progressions, motifs, bass and arpeggio ostinatos, comping rhythms, drum
   grooves, song forms, instrumentation. The corpora are checked in, so builds
   are hermetic and need no API key.
@@ -26,6 +26,9 @@ page.
   Courtyard Nine is a 9/8 aksak (2+2+2+3) in a double-harmonic mode, so a flat
   second can lean against a major third. Low Log stays in 4/4 and puts the
   tune in a late, hummable bass cell; the chords follow a half-beat behind.
+  Lantern Current rolls in 12/8. A marimba and a plucked string share a
+  single line, swapping notes every four bars. Try seeds `RIVER` for flute,
+  `LANTERN` for muted horn or `NIGHT` for vibraphone with only this style selected.
 - **Still just MIDI, played like it means it.** The arranger writes notes,
   velocities, program changes and pitch bend (slides, swells, accents, chokes),
   and **Save MIDI** keeps all of it. By default *Synth* (modelled instruments,
@@ -172,7 +175,7 @@ re-calibrates loudness), listen, commit.
 
 The original eighteen corpora were written by Claude (Opus 5.5) directly
 during development. Astra added Orbital Glass and Midnight Platform. Grok added
-Courtyard Nine and Low Log. Neon added Tokyo Fusion. Running
+Courtyard Nine and Low Log. Neon added Tokyo Fusion. Codex added Lantern Current. Running
 the generation tool replaces the selected corpus with an API-generated one.
 
 ### Adding a style

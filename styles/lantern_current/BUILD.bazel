@@ -1,0 +1,43 @@
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("//bazel:music.bzl", "music_style")
+load("//bazel:samples.bzl", "sample_kit")
+
+sample_kit(
+    name = "kit",
+    hits = {
+        "36": {"default": "@samples//danigb-samples/sample-pi-drums:drum_bass_soft", "hard": "@samples//danigb-samples/sample-pi-drums:drum_bass_hard"},
+        "37": "@samples//danigb-samples/lm-2:stick-h",
+        "39": "@samples//danigb-samples/lm-2:clap",
+        "45": "@samples//danigb-samples/lm-2:conga-l",
+        "49": "@samples//danigb-samples/sample-pi-drums:drum_splash_soft",
+        "50": "@samples//danigb-samples/lm-2:conga-h",
+        "70": "@samples//danigb-samples/lm-2:cabasa",
+    },
+)
+
+music_style(
+    name = "style",
+    bank = 68,
+    brief = "brief.md",
+    color = "#ba7415",
+    corpus = "corpus.json",
+    kit = ":kit",
+    packs = [
+        "@samples//danigb-samples/vcsl-marimba",
+        "@samples//danigb-samples/vcsl-vibraphone-soft-mallets",
+        "@samples//danigb-samples/wurlitzer-ep200",
+        "@samples//gleitz-musyngkite/electric-bass-finger",
+        "@samples//gleitz-musyngkite/electric-guitar-clean",
+        "@samples//gleitz-musyngkite/flute",
+        "@samples//gleitz-musyngkite/muted-trumpet",
+        "@samples//gleitz-musyngkite/orchestral-harp",
+        "@samples//gleitz-musyngkite/voice-oohs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+copy_to_bin(
+    name = "corpus",
+    srcs = ["corpus.json"],
+    visibility = ["//visibility:public"],
+)

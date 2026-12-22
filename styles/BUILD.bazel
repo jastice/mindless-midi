@@ -24,6 +24,7 @@ STYLES = [
     "courtyard_nine",
     "low_log",
     "tokyo_fusion",
+    "lantern_current",
 ]
 
 style_pack(

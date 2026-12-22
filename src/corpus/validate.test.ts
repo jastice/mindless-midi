@@ -36,6 +36,10 @@ test("musical errors are caught", () => {
     ["empty beat grouping", (c) => (c.beatGroups = []), /beatGroups/],
     ["zero beat group", (c) => (c.beatGroups = [0, 4]), /beatGroups/],
     ["fractional beat group", (c) => (c.beatGroups = [1.5, 2.5]), /beatGroups/],
+    ["compound meter in four quarters", (c) => (c.compound = true), /compound/],
+    ["hocket grid", (c) => (c.forms[0].sections[0].hocket = "aca"), /hocket.*steps/],
+    ["hocket alphabet", (c) => (c.forms[0].sections[0].hocket = "acxx"), /hocket/],
+    ["hocket partner", (c) => Object.assign(c.forms[0].sections[0], { roles: ["arp"], hocket: "aacc" }), /hocket.*both arp/],
   ];
   for (const [name, mutate, re] of cases) {
     const e = errors(mutate);

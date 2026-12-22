@@ -27,7 +27,8 @@ export function barsToMidi(bars: readonly Bar[], title = "Mindless Midi"): Uint8
       meta(barTick, 0x51, [(us >> 16) & 0xff, (us >> 8) & 0xff, us & 0xff]);
     }
     if (bar.info.barInPiece === 0) {
-      meta(barTick, 0x58, [bar.beats & 0xff, 2, 24, 8]);
+      // MIDI clocks per metronome click: 36 for a dotted quarter, 24 for a quarter.
+      meta(barTick, 0x58, bar.info.compound ? [bar.beats * 2, 3, 36, 8] : [bar.beats, 2, 24, 8]);
       meta(barTick, 0x06, [...new TextEncoder().encode(`${bar.info.styleTitle} - ${bar.info.keyName}`)]);
     }
     for (const c of bar.controls) {

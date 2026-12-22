@@ -331,9 +331,10 @@ async function main(): Promise<void> {
     persist();
     $("now-style").textContent = i.styleTitle;
     $("now-style").style.setProperty("--swatch", byId.get(i.styleId)?.color ?? "");
+    const meter = i.compound ? `${tb.bar.beats * 2}/8` : `${tb.bar.beats}/4`;
     $("now-meta").textContent = i.gap
       ? "Next piece coming up"
-      : `${i.area ? `${i.area} · ` : ""}${i.keyName} · ${tb.bar.beats}/4 · ${tb.bar.bpm} bpm · ${i.section}, bar ${i.barInPiece + 1} of ${i.pieceBars}${player.playing ? "" : " · paused"}`;
+      : `${i.area ? `${i.area} · ` : ""}${i.keyName} · ${meter} · ${tb.bar.bpm} bpm · ${i.section}, bar ${i.barInPiece + 1} of ${i.pieceBars}${player.playing ? "" : " · paused"}`;
     $("now-chord").textContent = i.chords.map((sym) => chordName(i.tonic, sym)).join("  →  ");
     $("lean").style.setProperty("--v", String(i.gap ? 0 : i.intensity));
     $("lean-n").textContent = i.gap ? "" : `${Math.round(i.intensity * 100)}`;

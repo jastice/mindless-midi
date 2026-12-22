@@ -39,9 +39,9 @@ them into the `styles.json` the app fetches, `style_samples` (see
 4. **Pack** into `styles.json` and fetch samples.
 5. **Play**: the [engine](../modules/engine.md) recombines the material endlessly.
 
-The original eighteen corpora were written by Claude (Opus 5.5) during
-development; Astra added Orbital Glass and Midnight Platform; Grok added
-Courtyard Nine and Low Log; Neon added Tokyo Fusion.[^readme]
+Claude (Opus 5.5) wrote the original eighteen corpora during development.
+Astra added Orbital Glass and Midnight Platform. Grok added Courtyard Nine
+and Low Log. Neon added Tokyo Fusion and Codex added Lantern Current.[^readme]
 
 # Catalog
 
@@ -70,9 +70,24 @@ Courtyard Nine and Low Log; Neon added Tokyo Fusion.[^readme]
 | `courtyard_nine` | Courtyard Nine (9/8 aksak 2+2+2+3, double harmonic) | 68 |
 | `low_log` | Low Log (4/4, the tune is in the bass) | 68 |
 | `tokyo_fusion` | Tokyo Fusion (80s Japanese jazz fusion, 3 coastal-to-midnight scenes) | 68 |
+| `lantern_current` | Lantern Current (12/8, marimba and plucked strings in hocket) | 68 |
 
 Some forms are *areas* (e.g. Metroid's Crateria, Brinstar, Norfair) with their
 own tempo, keys and instrument swaps, using material tagged with the same
 palette. To add a style: [add a style](../guides/add-a-style.md).
+
+## Sharing a line in compound meter
+
+In [Lantern Current](../../../styles/lantern_current/brief.md), `beatsPerBar: 6`
+and `compound: true` give four dotted-quarter pulses per bar. The score and
+MIDI file show 12/8. Pattern times and BPM still count quarters, so the
+twelve eighths start at 0, 0.5, 1 and so on through 5.5.
+
+A section with both `arp` and `counter` can split one ostinato between them.
+For example, `"hocket": "accaccacaaca"` gives the marimba the first attack
+and the plucked string the next two, if all three eighths are played.
+Rests keep their place. The players exchange letters every `melody.phraseBars`
+bars. Omit `hocket` for an independent countermelody. This works in styles
+that arrange by role, without a `parts` block.
 
 [^readme]: README
