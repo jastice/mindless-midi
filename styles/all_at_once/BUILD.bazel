@@ -1,0 +1,56 @@
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("//bazel:music.bzl", "music_style")
+load("//bazel:samples.bzl", "sample_kit")
+
+# A Detroit 909 for the floor, and hands and wood from the LM-2: congas where
+# the synth has tuned blocks, a cabasa for the shaker, a stick for the rim.
+sample_kit(
+    name = "kit",
+    hits = {
+        "36": {
+            "default": "@samples//danigb-sampled/tr909-detroit:kick",
+            "soft": "@samples//danigb-sampled/tr909-detroit:kick-short",
+        },
+        "38": {
+            "default": "@samples//danigb-samples/lm-2:snare-m",
+            "hard": "@samples//danigb-samples/lm-2:snare-h",
+            "soft": "@samples//danigb-samples/lm-2:snare-l",
+        },
+        "37": "@samples//danigb-samples/lm-2:stick-m",
+        "39": "@samples//danigb-samples/lm-2:clap",
+        "42": {
+            "default": "@samples//danigb-samples/lm-2:hhclosed",
+            "soft": "@samples//danigb-samples/lm-2:hhclosed-short",
+        },
+        "46": "@samples//danigb-samples/lm-2:hhopen",
+        "49": "@samples//danigb-sampled/tr909-detroit:cymbal",
+        "51": "@samples//danigb-samples/tr-808:cy5050",
+        "45": "@samples//danigb-samples/lm-2:conga-l",
+        "50": "@samples//danigb-samples/lm-2:conga-h",
+        "70": "@samples//danigb-samples/lm-2:cabasa",
+    },
+)
+
+music_style(
+    name = "style",
+    bank = 68,
+    brief = "brief.md",
+    color = "#8fb8ff",
+    corpus = "corpus.json",
+    kit = ":kit",
+    packs = [
+        "@samples//danigb-samples/vcsl-marimba",
+        "@samples//danigb-samples/vcsl-vibraphone-soft-mallets",
+        "@samples//danigb-samples/wurlitzer-ep200",
+        "@samples//gleitz-musyngkite/pad-2-warm",
+        "@samples//gleitz-musyngkite/synth-bass-1",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# For JS tests that read the raw corpus from runfiles.
+copy_to_bin(
+    name = "corpus",
+    srcs = ["corpus.json"],
+    visibility = ["//visibility:public"],
+)

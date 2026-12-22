@@ -40,6 +40,11 @@ Check these constraints before writing notes:
 - **Dedicated build roll part:**
   - If `moves.build > 0`, add one drum part with `"roll": true` and a single lane (`["snare"]` or `["clap"]`). It stays silent everywhere except build bars, where the engine automatically doubles its rate into the drop.
 
+- **A written tune in canon:**
+  - Parts marked `"voice": true` (role `lead` or `counter`) sing the corpus's `rounds` in sections with a `round`, and nowhere else. `enters` and `groups` do not apply to them. Give each its own `patch` with a `pan`, since parts of one role share a place in the mix.
+  - Every phrase sounds against every other, so give each its own register and gaps. The validator names the beat where two rub. See `styles/all_at_once`.
+  - In major keys the safe degrees for the overlap line are **`{0, 1, 4, 7, 8}`**.
+
 ## 4. Custom `patches` & `synthKit` DSP Gotchas (`src/sound/synth.ts`)
 
 Read `src/corpus/patch.ts` for every field's range and unit, and watch these real DSP behaviors in `src/sound/synth.ts`:

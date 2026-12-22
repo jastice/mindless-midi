@@ -18,11 +18,18 @@ export interface Calibration {
   report: string[];
 }
 
+/** Whether `role` is played by voices of the style's rounds. */
+function sung(c: StyleBundle["corpus"], role: Role): boolean {
+  return !!c.rounds?.length && !!c.parts?.some((p) => p.voice && p.role === role);
+}
+
 /** A bundle that plays only `role`, optionally as a form's override instrument. */
 function soloBundle(bundle: StyleBundle, role: Role, cc7: number, area?: Form): StyleBundle {
   const c = bundle.corpus;
   const override = area?.instruments?.find((i) => i.role === role);
   const id = "calibrate";
+  // A role that only voices of a round play is silent in a section without one.
+  const round = sung(c, role) ? { id: c.rounds![0]!.id, voices: 1 } : undefined;
   return {
     ...bundle,
     mixer: { [role]: cc7 },
@@ -36,7 +43,7 @@ function soloBundle(bundle: StyleBundle, role: Role, cc7: number, area?: Form): 
           id,
           palette: area?.palette,
           instruments: override ? [override] : undefined,
-          sections: [{ label: "A", bars: 16, intensity: 0.6, roles: [role] }],
+          sections: [{ label: "A", bars: 16, intensity: 0.6, roles: [role], ...(round && { round }) }],
         },
       ],
     },
@@ -91,7 +98,7 @@ export async function calibrate(bundle: StyleBundle): Promise<Calibration> {
 
   const fits = new Map<Role, Fit>();
   for (const inst of c.instruments) {
-    if (!used.has(inst.role)) continue;
+    if (!used.has(inst.role) && !sung(c, inst.role)) continue;
     const fit = await measure(inst);
     if (fit) fits.set(inst.role, fit);
   }

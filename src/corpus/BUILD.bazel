@@ -36,6 +36,7 @@ ts_test(
     name = "names_test",
     src = "names.test.ts",
     data = [
+        "//styles/all_at_once:corpus",
         "//styles/berlin_techno:corpus",
         "//styles/big_beat:corpus",
         "//styles/big_beat_razor_breaks:corpus",

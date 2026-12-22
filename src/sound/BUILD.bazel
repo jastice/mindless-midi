@@ -305,6 +305,21 @@ ts_test(
 )
 
 ts_test(
+    name = "all_at_once_test",
+    src = "all_at_once.test.ts",
+    data = [
+        "//styles:claudia",
+        "//styles/all_at_once:corpus",
+    ],
+    deps = [
+        ":sound",
+        "//src/corpus",
+        "//src/engine",
+        "//src/theory",
+    ],
+)
+
+ts_test(
     name = "pull_up_test",
     src = "pull_up.test.ts",
     data = [

@@ -17,6 +17,7 @@ import { type Bar, type BarInfo, type TransitionType, barSeconds } from "../engi
 import { BoothCam } from "./booth.js";
 import type { ClipSet } from "./director.js";
 import { type DeckLane, LANE_PHRASES, type Lanes, type Seg, deckLanes } from "./lanes.js";
+import { type StripNote, stripNotes, stripWords, voicePlaces } from "./round_strip.js";
 import { setName } from "./set_name.js";
 
 const ENGINES: { id: Engine; label: string }[] = [
@@ -435,6 +436,66 @@ async function main(): Promise<void> {
     }
   }
 
+  // --- The tune of a round --------------------------------------------------
+  const strip = $("round");
+  const stripTune = $("round-tune");
+  let tune: { key: string; notes: StripNote[]; marks: HTMLElement[] } | null = null;
+  let heads: HTMLElement[] = [];
+  /** Draw the round of the heard bar, if one is sung: its notes, which are known, and the voices moving over them. */
+  function renderRound(): void {
+    const tb = player.seeking ? undefined : player.current();
+    const info = [tb?.bar.info, tb?.bar.with?.info].find((i) => i?.round);
+    const corpus = info && styleById.get(info.styleId)?.corpus;
+    const written = corpus?.rounds?.find((r) => r.id === info!.round!.id);
+    if (!tb || !info?.round || !corpus || !written) {
+      // Between bars nothing may be audible for a moment: only another bar takes it away.
+      if (tb || player.seeking) strip.hidden = true;
+      return;
+    }
+    const sung = info.round;
+    const key = `${info.styleId}/${sung.id}`;
+    if (tune?.key !== key) {
+      const notes = stripNotes(written, corpus.beatsPerBar);
+      const marks = notes.map((n) => {
+        const b = el("b");
+        b.style.left = `${n.x * 100}%`;
+        b.style.width = `calc(${n.w * 100}% - 1px)`;
+        b.style.top = `calc(${(1 - n.y) * 100}% - ${((1 - n.y) * 3).toFixed(2)}px)`;
+        return b;
+      });
+      tune = { key, notes, marks };
+      heads = [];
+      stripTune.replaceChildren(...marks);
+    }
+    while (heads.length > sung.at.length) heads.pop()!.remove();
+    while (heads.length < sung.at.length) heads.push(stripTune.appendChild(el("i")));
+    const into = (player.now - tb.start) / barSeconds(tb.bar);
+    const places = voicePlaces(sung, into);
+    const width = stripTune.clientWidth;
+    heads.forEach((h, k) => (h.style.transform = `translateX(${(places[k]! * width).toFixed(1)}px)`));
+    tune.notes.forEach((n, k) => {
+      const known = n.arrival < sung.known;
+      tune!.marks[k]!.className = known ? (places.some((x) => x >= n.x && x < n.x + n.w) ? "known sung" : "known") : "";
+    });
+    const words = stripWords(sung);
+    if ($("round-words").textContent !== words) {
+      $("round-words").textContent = words;
+      stripTune.setAttribute("aria-label", `The tune of this round: ${words}`);
+    }
+    strip.hidden = false;
+  }
+  // Every frame while a round is sung; otherwise the HUD's own tick looks for one.
+  let framed = false;
+  function followRound(): void {
+    renderRound();
+    if (framed || strip.hidden || !player.playing) return;
+    framed = true;
+    requestAnimationFrame(() => {
+      framed = false;
+      followRound();
+    });
+  }
+
   // --- Tracklist ----------------------------------------------------------
   const heard: Heard[] = [];
   /** Set time at an audio-clock time: from where the first bar heard sits in the set (its nominal time), counting only time heard. */
@@ -561,6 +622,7 @@ async function main(): Promise<void> {
     describe();
     renderSkip();
     renderEngine();
+    followRound();
   }, 200);
   render();
 }

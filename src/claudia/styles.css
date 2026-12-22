@@ -118,6 +118,15 @@ a:hover { color: #fff; }
 .dk-note { text-align: right; }
 .narrow-only { display: none; }
 .axis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+/* The tune of a round, while one is sung: its notes, lit once known, and a line for each voice. */
+.round { display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.round[hidden] { display: none; }
+.round-tune { position: relative; height: 44px; overflow: hidden; }
+.round-tune b { position: absolute; height: 3px; min-width: 3px; background: #5c5c64; transition: background-color 0.6s; }
+.round-tune b.known { background: var(--violet); }
+.round-tune b.sung { background: var(--text); transition-duration: 0.05s; }
+.round-tune i { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--grey-3); will-change: transform; }
+.round-words { font-size: 9px; letter-spacing: 0.12em; color: var(--grey-2); }
 .axis .mix { display: flex; justify-content: center; border-top: 1px solid #6e6e76; padding-top: 3px; white-space: nowrap; color: var(--violet-light); }
 
 /* Transport along the bottom of the video. */
@@ -164,7 +173,7 @@ a:hover { color: #fff; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: calc(100vw - 32px); padding: 10px 16px; background: var(--violet); color: var(--bg); font: 600 12px/1.4 var(--mono); letter-spacing: 0.06em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .engine .fill { transition: none; }
+  .engine .fill, .round-tune b { transition: none; }
 }
 
 /* ---- tall or narrow: the video on top, the rest under it --------------- */

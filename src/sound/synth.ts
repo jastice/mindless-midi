@@ -411,6 +411,7 @@ function sub(spec: Patch, designed = false): Voice {
   const { osc: so, filter: sf, amp: sa } = spec;
   const wave = so.wave;
   const pw0 = so.pw ?? 0.5;
+  const place = spec.pan ?? 0;
   const mods = spec.mod?.length ? spec.mod : undefined;
   return (out, n, sr, prev, touch) => {
     const v = n.vel / 127;
@@ -609,7 +610,7 @@ function sub(spec: Patch, designed = false): Voice {
       let env = adsr(te, off, sa.a, sa.d, sa.s, sa.r) * gain;
       if (mods && mAmp !== 0) env *= Math.max(0, 1 + mAmp);
       s *= env;
-      if (!sideFilt && !mods) {
+      if (!sideFilt && !mods && !place) {
         out.l[start + i]! += s;
         out.r[start + i]! += s;
         if (tail) tail.l[i - tailAt] = tail.r[i - tailAt] = s;
@@ -625,8 +626,8 @@ function sub(spec: Patch, designed = false): Voice {
         l += e;
         r -= e;
       }
-      if (mPan !== 0) {
-        const p = Math.max(-1, Math.min(1, mPan));
+      if (mPan !== 0 || place !== 0) {
+        const p = Math.max(-1, Math.min(1, mPan + place));
         l *= 1 - p;
         r *= 1 + p;
       }

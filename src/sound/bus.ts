@@ -216,6 +216,14 @@ Object.assign(PRESETS, {
     duck: { depth: { bass: 0.3, pad: 0.58, comp: 0.26, arp: 0.2, lead: 0.12 }, release: 0.13 },
     highpass: { lead: 215, arp: 260, comp: 185, pad: 240 },
   },
+  // All at Once: a tall room the voices stand in, each a phrase behind the last; the floor under them stays dry.
+  all_at_once: {
+    reverb: { seconds: 2.7, predelay: 0.03, bright: 0.52, send: { lead: 0.3, arp: 0.2, comp: 0.16, pad: 0.38, drums: 0.05 } },
+    delay: { beats: 0.75, feedback: 0.4, send: { lead: 0.16, arp: 0.28, comp: 0.12 } },
+    chorus: ["pad"],
+    duck: { depth: { bass: 0.28, pad: 0.5, comp: 0.3, arp: 0.18, lead: 0.1 }, release: 0.19 },
+    highpass: { lead: 150, arp: 240, comp: 200, pad: 220 },
+  },
 } satisfies Record<string, MixPreset>);
 
 const DEFAULT_PRESET: MixPreset = { reverb: { seconds: 1.8, predelay: 0.02, bright: 0.5, send: { lead: 0.2, pad: 0.3 } }, highpass: {} };

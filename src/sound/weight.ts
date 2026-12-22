@@ -52,6 +52,8 @@ const TIERS: Record<string, Weight> = {
   // French Electro: slammed four-on-the-floor punch, driven slap bass and snappy parallel drum glue.
   french_electro: { ...HARD, kickDrive: 2.2, bassDrive: 1.7, crush: 0.32, thump: 1.8 },
   pull_up: { ...HARD, kickDrive: 1.9, bassDrive: 1.1, crush: 0.36, thump: 1.5 },
+  // All at Once: a round kick and a clean, singing bass, so four voices have the room.
+  all_at_once: { ...HARD, kickDrive: 1.5, bassDrive: 0.9, crush: 0.24, thump: 1.6 },
   // Tokyo Fusion: warm, clean 80s studio kit and smooth articulate fusion bass (no harsh overdrive).
   tokyo_fusion: { ...SOFT, kickDrive: 0.75, bassDrive: 0.55, crush: 0.12, thump: 1.2 },
   lantern_current: { ...SOFT, kickDrive: 0.9, bassDrive: 0.72, crush: 0.16 },

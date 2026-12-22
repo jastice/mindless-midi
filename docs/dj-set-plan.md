@@ -1441,3 +1441,24 @@ Audition the “Soho VIP” drop with
 `?seed=REWIND&styles=pull_up&at=1.57&sound=synth`. The three forms leave
 16 bars on the tonic at each end for handoffs. The worker test in
 `src/sound/decks.test.ts` follows a full record into a 32-bar blend.
+
+**All at Once (`all_at_once`), built 2026-12-22** by Claude (Opus 5.6). A
+major-key round at 120–127 bpm: one written tune in four phrases, sung by four
+voices that each start a phrase after the last, so at the peak every phrase
+sounds at once. The track gathers the tune a note at a time, sings it whole in
+the breakdown, plays it in canon, then lets the notes go, newest first. Three
+tunes, six forms. The seed draws which voice leads.
+
+It needed `rounds` in the corpus, `voice` parts, `round` on a section and
+`src/engine/round.ts`. These are the only melodies the engine plays exactly as
+written. The validator checks the counterpoint, voice against voice and
+against every progression a round is sung over. `Patch.pan` gives voices that
+share a role a place each. While a round is sung, the deck panel draws the
+tune, lights the notes found so far and shows where each voice is
+(`src/claudia/round_strip.ts`).
+
+Audition “Three Ferries” with `?seed=ROUND&styles=all_at_once&sound=synth`:
+the gather starts at `at=1.17`, the breakdown at `at=1.65`, all four voices at
+`at=1.81`. Levels, spectrum, clashes and canon were measured; it was tuned
+without anyone listening to it. With Samples and FM the four voices share one
+instrument, since a program belongs to the role.

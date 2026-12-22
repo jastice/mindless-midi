@@ -4,8 +4,8 @@
  * errors back to Claude for a repair round.
  */
 import type { Kit, Patch } from "./patch.js";
-import { DRUM_LANES, type Role, StyleCorpus } from "./schema.js";
-import { parseRoman } from "../theory/theory.js";
+import { DRUM_LANES, type Role, type Round, StyleCorpus } from "./schema.js";
+import { type ModeName, chordPitchClasses, degreeToMidi, mod, modeScale, parseRoman } from "../theory/theory.js";
 import { nameAt, nameCount } from "./names.js";
 
 export type ValidationResult =
@@ -140,6 +140,13 @@ function checkParts(c: StyleCorpus, patches: Set<string>, patched: Set<string>, 
       if (!c.moves?.build) warnings.push(`${where}: a roll plays only in builds, and the style has none (moves.build)`);
       return;
     }
+    if (p.voice) {
+      // A voice sings the rounds, not motifs.
+      if (p.role !== "lead" && p.role !== "counter") errors.push(`${where}: a voice is a lead or counter part`);
+      if (p.material !== undefined) errors.push(`${where}: a voice sings the style's rounds and reads no material`);
+      if (!c.rounds) errors.push(`${where}: a voice needs rounds to sing`);
+      return;
+    }
     const { kind, items } = materialOf(c, p.role);
     const pool = items.filter((x) => x.material === p.material);
     if (!pool.length) errors.push(p.material === undefined ? `${where}: there are no untagged ${kind} for it to play` : `${where}: unknown material "${p.material}" (no ${kind} are tagged with it)`);
@@ -154,6 +161,88 @@ function checkParts(c: StyleCorpus, patches: Set<string>, patched: Set<string>, 
   }
   if (!lanes.has("kick")) warnings.push("parts: no part plays the kick lane");
   if (c.moves?.build && !parts.some((p) => p.roll)) warnings.push("moves: builds have no roll without a part with `roll`");
+}
+
+/** Shortest time two notes may rub before it is heard as a wrong note, beats. */
+const RUB = 0.5;
+
+/**
+ * Where two phrases of a round, sung together, hold notes a semitone apart (in any octave), and where
+ * they move together in octaves from one shared attack to the next, which makes two voices one.
+ */
+function roundClashes(round: Round, mode: ModeName): string[] {
+  const out: string[] = [];
+  const scale = modeScale(mode);
+  const pc = (deg: number) => mod(degreeToMidi(scale, deg, 0), 12);
+  round.phrases.forEach((a, i) => {
+    round.phrases.slice(i + 1).forEach((b, k) => {
+      const who = `phrases ${i + 1} and ${i + k + 2}`;
+      for (const x of a) for (const y of b) {
+        const over = Math.min(x.t + x.d, y.t + y.d) - Math.max(x.t, y.t);
+        if (over >= RUB - EPS && [1, 11].includes(mod(pc(x.deg) - pc(y.deg), 12))) out.push(`${who} hold a semitone for ${over} beats from beat ${Math.max(x.t, y.t)}`);
+      }
+      const joint = [...a].sort((x, y) => x.t - y.t).flatMap((x) => b.filter((y) => Math.abs(y.t - x.t) < EPS).map((y) => ({ t: x.t, p: pc(x.deg), q: pc(y.deg) })));
+      joint.forEach((n, j) => {
+        const m = joint[j + 1];
+        if (m && n.p === n.q && m.p === m.q && n.p !== m.p) out.push(`${who} move in octaves from beat ${n.t} to ${m.t}`);
+      });
+    });
+  });
+  return out;
+}
+
+/** Rounds: they resolve, sections can sing them, and the counterpoint holds, voice against voice and against every progression it is sung over. */
+function checkRounds(c: StyleCorpus, errors: string[], warnings: string[]): void {
+  const rounds = new Map((c.rounds ?? []).map((r) => [r.id, r]));
+  const voices = (c.parts ?? []).filter((p) => p.voice).length;
+  const sung = new Map<string, { many: boolean; over: Set<string>; modes: Set<ModeName> }>();
+  c.rounds?.forEach((r, i) => {
+    if (c.rounds!.findIndex((x) => x.id === r.id) !== i) errors.push(`rounds: duplicate id "${r.id}"`);
+    const beats = r.phraseBars * c.beatsPerBar;
+    r.phrases.forEach((p, k) => p.forEach((n, j) => {
+      if (n.t + n.d > beats + EPS) errors.push(`rounds[${i}] "${r.id}".phrases[${k}][${j}]: ends at beat ${n.t + n.d} of a ${beats}-beat phrase`);
+    }));
+  });
+  c.forms.forEach((f, i) => f.sections.forEach((s, j) => {
+    if (!s.round) return;
+    const where = `forms[${i}].sections[${j}].round`;
+    if (!rounds.has(s.round.id)) errors.push(`${where}: unknown round "${s.round.id}"`);
+    if (s.round.voices > voices) errors.push(`${where}: ${s.round.voices} voices, and the style has ${voices} parts marked voice`);
+    if (s.progression === undefined) warnings.push(`${where}: bind a progression the round was written for`);
+    const x = sung.get(s.round.id) ?? { many: false, over: new Set(), modes: new Set() };
+    x.many ||= s.round.voices > 1;
+    if (s.progression !== undefined) x.over.add(s.progression);
+    for (const k of f.keys ?? c.keys) x.modes.add(k.mode as ModeName);
+    sung.set(s.round.id, x);
+  }));
+  for (const [id, r] of rounds) {
+    const use = sung.get(id);
+    if (!use) {
+      warnings.push(`rounds "${id}": no section sings it`);
+      continue;
+    }
+    const beats = r.phraseBars * c.beatsPerBar;
+    for (const mode of use.modes) {
+      if (use.many) for (const x of roundClashes(r, mode)) warnings.push(`rounds "${id}" (${mode}): ${x}`);
+      for (const p of c.progressions.filter((x) => use.over.has(x.id))) {
+        const total = p.chords.reduce((a, x) => a + x.beats, 0);
+        if (beats % total) errors.push(`rounds "${id}": progression "${p.id}" lasts ${total} beats, which does not divide its ${beats}-beat phrase, so no two voices would have the same chords`);
+        for (const [k, phrase] of r.phrases.entries()) for (const n of phrase) {
+          let at = n.t % total;
+          const slot = p.chords.find((x) => (at -= x.beats) < -EPS);
+          if (!slot || n.d < RUB) continue;
+          let chord;
+          try {
+            chord = parseRoman(slot.symbol);
+          } catch {
+            continue; // reported with the progression
+          }
+          const key = mod(degreeToMidi(modeScale(mode), n.deg, 0), 12);
+          if (chordPitchClasses(0, chord, true).includes(mod(key - 1, 12))) warnings.push(`rounds "${id}" (${mode}): phrase ${k + 1}, beat ${n.t} sits a semitone above a note of ${slot.symbol} in "${p.id}"`);
+        }
+      }
+    }
+  }
 }
 
 export function validateCorpus(input: unknown): ValidationResult {
@@ -209,6 +298,7 @@ export function validateCorpus(input: unknown): ValidationResult {
   };
   c.instruments.forEach((inst, i) => checkPatch(`instruments[${i}]`, inst));
   checkParts(c, patches, patched, errors, warnings);
+  checkRounds(c, errors, warnings);
   if (c.synthKit) for (const w of kitWarnings(c.synthKit)) warnings.push(`synthKit: ${w}`);
 
   c.progressions.forEach((p, i) => {
@@ -257,9 +347,11 @@ export function validateCorpus(input: unknown): ValidationResult {
     if (!any) errors.push(`drums[${i}] "${p.id}": all lanes empty`);
   });
 
+  // A role whose parts are all voices has the rounds for its material.
+  const sings = (role: Role) => c.parts?.some((p) => p.voice && p.role === role) === true && c.parts.every((p) => p.voice || p.role !== role);
   const needs: Record<Role, () => boolean> = {
-    lead: () => c.motifs.some((m) => m.role === "lead"),
-    counter: () => c.motifs.some((m) => m.role === "counter" || m.role === "lead")
+    lead: () => c.motifs.some((m) => m.role === "lead") || sings("lead"),
+    counter: () => sings("counter") || c.motifs.some((m) => m.role === "counter" || m.role === "lead")
       || c.forms.every((f) => f.sections.every((s) => !s.roles.includes("counter") || s.hocket)),
     arp: () => c.motifs.some((m) => m.role === "arp"),
     bass: () => c.motifs.some((m) => m.role === "bass"),
@@ -293,6 +385,7 @@ export function validateCorpus(input: unknown): ValidationResult {
         if (s.hocket.length % bpb !== 0) errors.push(`${where}: use a whole number of steps per beat`);
         if (!s.hocket.includes("a") || !s.hocket.includes("c")) errors.push(`${where}: give notes to both a and c`);
       }
+      if (s.round) for (const p of c.parts ?? []) if (p.voice) used.add(p.role);
       if (s.progression !== undefined && !c.progressions.some((p) => p.id === s.progression)) {
         errors.push(`forms[${i}].sections[${j}]: unknown progression "${s.progression}"`);
       }

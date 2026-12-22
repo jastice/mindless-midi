@@ -90,4 +90,17 @@ Rests keep their place. The players exchange letters every `melody.phraseBars`
 bars. Omit `hocket` for an independent countermelody. This works in styles
 that arrange by role, without a `parts` block.
 
+## Singing a round
+
+Elsewhere the arranger develops short motifs. A `rounds` entry is a whole tune
+in phrases, played as written by the parts marked `voice`, each a phrase
+behind the last. A section asks for it with `round`: how many `voices`,
+whether they come in `oneByOne`, and how much of the tune is `known` from its
+start to its end. A share that rises gathers the tune note by note, spread
+over its whole length; one that falls takes the newest notes away first. Bind
+a `progression` the round was written for. `validateCorpus` warns when two
+phrases hold a semitone or move in octaves, or a note sits a semitone above
+its chord. See [All at Once](../../../styles/all_at_once/brief.md) and
+`src/engine/round.ts`.
+
 [^readme]: README

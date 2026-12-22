@@ -72,14 +72,29 @@ ts_lib(
     deps = ["//src/theory"],
 )
 
-# The HUD's pure parts: the deck lanes and set names.
+# The HUD's pure parts: the deck lanes, the tune of a round and set names.
 ts_lib(
     name = "hud",
     srcs = [
         "lanes.ts",
+        "round_strip.ts",
         "set_name.ts",
     ],
-    deps = ["//src/engine"],
+    deps = [
+        "//src/corpus",
+        "//src/engine",
+    ],
+)
+
+ts_test(
+    name = "round_strip_test",
+    src = "round_strip.test.ts",
+    data = ["//styles:claudia"],
+    deps = [
+        ":hud",
+        "//src/corpus",
+        "//src/engine",
+    ],
 )
 
 ts_test(

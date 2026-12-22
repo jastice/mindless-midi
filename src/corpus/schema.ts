@@ -140,6 +140,32 @@ export const DrumPattern = z.object({
 });
 export type DrumPattern = z.infer<typeof DrumPattern>;
 
+export const Round = z
+  .object({
+    id: z.string(),
+    phraseBars: z.number().int().min(1).max(8).describe("Bars in each phrase, and how far each voice is behind the one before it. Use the length of the progressions it is sung over."),
+    phrases: z
+      .array(
+        z.array(
+          z.object({
+            t: z.number().min(0).describe("Onset in beats from the start of the phrase."),
+            d: z.number().positive().describe("Duration in beats. A note never rings past its chord."),
+            deg: z.number().int().min(-14).max(21).describe("Scale step from the key's tonic through the mode (0 = tonic, 4 = fifth degree, 7 = octave). Played as written: it is not moved to fit the chord."),
+            v: unit.describe("Velocity 0..1."),
+            g: z.enum(GESTURES).optional().describe("Optional gesture, as for a motif's note."),
+          }),
+        ).min(1),
+      )
+      .min(2)
+      .max(8)
+      .describe(
+        "The tune, a phrase at a time. All of them sound at once when every voice is in, so each has to fit over all the others: " +
+          "give each its own register and its own gaps, no two a semitone apart, and make every one fit every progression the round is sung over, bar for bar.",
+      ),
+  })
+  .describe("A tune sung as a round (a canon): played as written, by parts marked `voice`, each a phrase behind the last.");
+export type Round = z.infer<typeof Round>;
+
 export const Section = z.object({
   label: z.string().describe("e.g. intro, A, B, bridge, breakdown, outro. Sections sharing a label share material."),
   bars: z.number().int().min(1).max(32),
@@ -148,6 +174,18 @@ export const Section = z.object({
   hocket: z.string().regex(/^[ac]+$/).optional().describe(
     "Share the arp line between arp (a) and counter (c) instead of writing a separate countermelody. One bar of equal subdivisions, e.g. 'accaacac' for 8ths in 4/4. Players swap every melody phrase. Requires both roles, without parts.",
   ),
+  round: z
+    .object({
+      id: z.string().describe("Id of one of the style's `rounds`."),
+      voices: z.number().int().min(1).max(8).describe("How many voices sing it."),
+      oneByOne: z.boolean().optional().describe("The voices come in a phrase apart, each from the top of the tune. Otherwise all are in from the first bar."),
+      known: z
+        .object({ from: unit, to: unit })
+        .optional()
+        .describe("The share of the tune's notes that are heard, at the start of the section and at its end. From 0.05 to 0.6 gathers it note by note, from 0.6 to 0.05 lets it go again. Omit for all of it."),
+    })
+    .optional()
+    .describe("Sing a round in this section, in a style with parts marked `voice`. Bind a `progression` it was written for."),
   progression: z
     .string()
     .optional()
@@ -223,6 +261,10 @@ export const Part = z
     octave: z.number().int().min(1).max(7).optional().describe("Register, if not the role instrument's."),
     volume: unit.optional().describe("Mix level 0..1, if not the role instrument's. Not for drum parts: a kit is levelled as one; balance it in the kit and in the pattern velocities."),
     group: z.string().optional().describe("Names the parts this one crowds (say \"line\" for pitched lines, \"perc\" for busy percussion, \"top\" for noise and cymbals). `arrangement.groups` says how many of a group play at once."),
+    voice: z
+      .boolean()
+      .optional()
+      .describe("A voice of the style's `rounds` (role lead or counter): it sings where a section has a `round`, and nowhere else. The section says how many voices are in, so `enters` does nothing. It reads no motifs. The track draws which voice leads."),
     roll: z
       .boolean()
       .optional()
@@ -313,6 +355,7 @@ export const StyleCorpus = z.object({
       "The lines of a track, each with its own sound and material, brought in and out one at a time by the arranger. Several parts may share a role. " +
         "Omit for one part per role (the instruments), all playing wherever a section names their role.",
     ),
+  rounds: z.array(Round).min(1).optional().describe("Tunes for sections to sing in canon, in a style with parts marked `voice`."),
   arrangement: Arrangement.optional().describe("Rates for a style with `parts`. Omit for the defaults."),
   moves: Moves.optional().describe("Sweeps, builds, risers and stutters, for a style with `parts`. Omit for none."),
   names: NameTheme.optional().describe("Track titles for a set of this style. Omit to title tracks by the style's title and a number."),

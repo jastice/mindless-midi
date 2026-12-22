@@ -93,6 +93,11 @@ export interface BarInfo {
   turn?: "drop" | "break";
   /** In the build before a drop (a style with `moves`): this bar of how many. */
   build?: { bar: number; bars: number };
+  /**
+   * In a section that sings a round: how many of the tune's notes are known by the end of this bar, of how many;
+   * and which bar of the tune, of how many, each voice singing now is on, the first voice first.
+   */
+  round?: { id: string; known: number; of: number; at: number[]; bars: number };
 }
 
 export type MoveTarget = "gain" | "lowCut" | "highCut" | "lows" | "reverbSend" | "delaySend" | "patch" | "stutter" | "brake" | "riser" | "impact";

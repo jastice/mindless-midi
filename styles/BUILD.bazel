@@ -68,6 +68,7 @@ CLAUDIA_STYLES = [
     "electro",
     "french_electro",
     "pull_up",
+    "all_at_once",
 ]
 
 style_pack(

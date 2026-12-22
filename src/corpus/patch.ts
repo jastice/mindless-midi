@@ -164,6 +164,7 @@ export const Patch = z
       .optional()
       .describe("Resonances added beside the filter, as in a voice or an instrument's body (a choir 'ah' is about 700, 1200 and 2600 Hz). Omit for a plain synth."),
     hp: z.number().min(20).max(4000).optional().describe("Low cut after the filter, Hz, to thin a sound out (a muted trumpet, a stab that must stay out of the bass). Omit for none."),
+    pan: z.number().min(-1).max(1).optional().describe("Where it stands, -1 left .. 1 right: for parts that share a role, and so a place in the mix. Up to 0.6 or so; a mod on 'pan' moves around it. Never for a bass. Omit for the centre."),
     level: z.number().min(0).max(1.5).describe("Output level before the mix; the mix then balances parts by role. 0.4-0.6 is normal; lower it for patches with drive or high resonance."),
   })
   .describe("A designed synth sound: oscillators into a filter into an amplifier, each with an envelope, plus tempo-synced movement.");

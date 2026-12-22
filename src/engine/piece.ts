@@ -26,6 +26,7 @@ import {
   writeOstinato,
   writeRoll,
 } from "./parts.js";
+import { type RoundPlan, Tune, castVoices, shareAt, voicesAt, writeRound } from "./round.js";
 import { type Bar, type BarInfo, CHANNELS, type ControlEvent, type NoteEvent } from "./types.js";
 
 export interface PieceOptions {
@@ -74,6 +75,7 @@ interface PlannedSection {
   intensity: number;
   roles: Role[];
   hocket?: string;
+  round?: RoundPlan;
   pass: number;
   transpose: number;
   material: Material;
@@ -140,6 +142,9 @@ export class Piece {
   private readonly steady = new Set<string>();
   /** Parts whose patch slides or accents, so their notes take gestures like a line's. */
   private readonly glides = new Set<string>();
+  /** The style's rounds by id, and the parts that sing them in the order this track has them come in. */
+  private readonly tunes = new Map<string, Tune>();
+  private cast: string[] = [];
   /** Sweeps, builds and stutters, for a style with parts and `moves`. */
   private moves: MovePlan | undefined;
 
@@ -238,6 +243,7 @@ export class Piece {
         intensity,
         roles,
         hocket: s.hocket,
+        round: s.round,
         pass,
         transpose,
         material,
@@ -277,11 +283,14 @@ export class Piece {
     const kick = parts.find((p) => p.role === "drums" && p.lanes?.includes("kick"));
     const bass = parts.find((p) => p.role === "bass");
     for (const p of [kick, bass]) if (p) this.steady.add(p.id);
+    for (const r of c.rounds ?? []) this.tunes.set(r.id, new Tune(r, c.beatsPerBar));
+    if (this.tunes.size) this.cast = castVoices(parts, this.rng.fork("voices"));
     const list: GridPart[] = [];
     const moving: MovePart[] = [];
     for (const p of parts) {
       const inst = this.instruments.get(p.role);
-      if (!inst) continue;
+      // The sections say when a voice sings, so the grid is planned without them and they join it below.
+      if (!inst || p.voice) continue;
       const patch = c.patches?.find((x) => x.id === (p.patch ?? inst.patch));
       const lively = p.role !== "drums" && patch !== undefined && (patch.glide !== undefined || patch.accent !== undefined);
       if (lively) this.glides.add(p.id);
@@ -308,8 +317,32 @@ export class Piece {
     // Builds and moves draw from streams of their own, made only for a style that asks for them.
     const builds = c.moves && { chance: c.moves.build, long: c.moves.long, rng: this.rng.fork("builds") };
     const grid = planGrid(list, this.sections, c.arrangement ?? DEFAULT_RATES, this.rng.fork("grid"), mix, builds);
+    if (this.cast.length) this.addVoices(grid, parts);
     if (c.moves) this.moves = new MovePlan(grid, this.sections, moving, c.moves, this.rng.fork("moves"), c.beatsPerBar, mix);
     return grid;
+  }
+
+  /** The voices of each section's round, added to the grid's bars in the order the style declares its parts. */
+  private addVoices(grid: Grid, parts: Part[]): void {
+    for (const s of this.sections) {
+      const round = this.corpus.rounds?.find((r) => r.id === s.round?.id);
+      if (!round) continue;
+      for (let b = 0; b < s.bars; b++) {
+        const singing = voicesAt(s.round, this.cast, b, round.phraseBars);
+        const on = grid.parts[s.startBar + b]!;
+        grid.parts[s.startBar + b] = parts.filter((p) => on.includes(p.id) || singing.includes(p.id)).map((p) => p.id);
+      }
+    }
+  }
+
+  /** One voice of the section's round for a bar. */
+  private sing(part: Part, ctx: BarContext, plan: RoundPlan | undefined): NoteEvent[] {
+    const tune = plan && this.tunes.get(plan.id);
+    if (!tune || (part.role !== "lead" && part.role !== "counter")) return [];
+    const range = melodicRange(part.role, ctx.instrument.octave, this.corpus.melody);
+    const out = writeRound(ctx, tune, plan, this.cast.indexOf(part.id), part.role, range);
+    for (const n of out) n.part = part.id;
+    return out;
   }
 
   /** Material a part without a tag may use: with parts, everything not tagged for another. (Without parts nothing is tagged.) */
@@ -470,11 +503,22 @@ export class Piece {
         if (thin) info.thin = thin;
         if (turn) info.turn = turn;
         if (build) info.build = build;
+        const tune = section.round && this.tunes.get(section.round.id);
+        if (tune) {
+          const bars = tune.beats / bpb;
+          info.round = {
+            id: section.round!.id,
+            known: tune.known(shareAt(section.round!, barStart + bpb - 1, section.bars * bpb)),
+            of: tune.notes.length,
+            at: this.cast.flatMap((id, k) => (on.includes(id) && !thin?.includes(id) ? [mod((barStart - k * tune.phraseBeats) / bpb, bars)] : [])),
+            bars,
+          };
+        }
         for (const part of this.parts) {
           const instrument = this.instruments.get(part.role);
           if (!instrument || !on.includes(part.id) || thin?.includes(part.id)) continue;
           const ctx = context(`part:${part.id}`, part.octave === undefined ? instrument : { ...instrument, octave: part.octave });
-          notes.push(...(part.roll ? this.roll(part, ctx, build) : this.renderPart(part, ctx, section, turn)));
+          notes.push(...(part.roll ? this.roll(part, ctx, build) : part.voice ? this.sing(part, ctx, section.round) : this.renderPart(part, ctx, section, turn)));
         }
       } else {
         for (const role of section.roles) {
