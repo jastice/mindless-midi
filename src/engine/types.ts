@@ -24,6 +24,8 @@ export interface NoteEvent {
   role: Role;
   /** The part that plays it, in a style with parts (see corpus `parts`). */
   part?: string;
+  /** Its own place in the room, -1 left .. 1 right (bells stand in a circle). Not in MIDI, where a channel has one. */
+  pan?: number;
   /** Exempt from swing (e.g. drums on a triplet grid). Consumed by the piece. */
   straight?: boolean;
   /** How the note is played, when the piece is arranged with gestures (see gestures.ts). */
@@ -98,6 +100,30 @@ export interface BarInfo {
    * and which bar of the tune, of how many, each voice singing now is on, the first voice first.
    */
   round?: { id: string; known: number; of: number; at: number[]; bars: number };
+  /** In a section that rings bells: what is being rung. */
+  ringing?: RingingInfo;
+}
+
+export interface RingingInfo {
+  /** The bells, cover included. The last one is a cover bell if `cover`. */
+  bells: number;
+  cover: boolean;
+  /** The two rows of this bar: which bell (0 the highest) strikes in each place. */
+  rows: [number[], number[]];
+  /** The method; in rounds, that of `touch`. */
+  method?: string;
+  /** Rows of the touch rung by the end of this bar, and how many it has. 0 of 0 in rounds. */
+  rung: number;
+  of: number;
+  /** Every row of the touch, in order; in rounds, of the one about to be rung or just rung. */
+  touch?: readonly (readonly number[])[];
+  /** In rounds: whether that touch is behind us. */
+  home?: boolean;
+  /** Every order of the bells there is will be rung: the touch is the extent. */
+  extent?: boolean;
+  /** Called in this bar. */
+  call?: "bob" | "single";
+  muffled?: boolean;
 }
 
 export type MoveTarget = "gain" | "lowCut" | "highCut" | "lows" | "reverbSend" | "delaySend" | "patch" | "stutter" | "brake" | "riser" | "impact";

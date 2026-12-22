@@ -19,6 +19,7 @@ import { GM_PATCHES as GM } from "./patches/gm.js";
 import { KITS } from "./patches/kits.js";
 import { renderShaped } from "./shape.js";
 import type { SoundSet } from "./sound_set.js";
+import { strike } from "./struck.js";
 
 export { type SoundSet, playsPatch, styleSound } from "./sound_set.js";
 
@@ -41,7 +42,9 @@ type Voice = (out: Stereo, n: ScoreNote, sr: number, prev: ScoreNote | undefined
  */
 export function renderSynthNote(out: Stereo, n: ScoreNote, sr: number, styleId: string, prev?: ScoreNote, touch = false, sound?: SoundSet): void {
   const patch = n.patch !== undefined && n.role !== "drums" ? sound?.patches?.[n.patch] : undefined;
+  const body = n.patch !== undefined && n.role !== "drums" ? sound?.bodies?.[n.patch] : undefined;
   if (n.role === "drums") drum(out, n, sr, sound?.kit ?? KITS[styleId] ?? KITS.default!, touch);
+  else if (body) strike(out, n, sr, body, MAX_VOICE_SECONDS);
   else if (patch) renderPatched(out, n, sr, patch, prev, touch);
   // A slide is the note's own glide: don't also glide from the previous note.
   else if (n.curves) renderShaped(out, n, sr, (o, m) => voiceFor(m.program)(o, m, sr, m.curves?.bend ? undefined : prev, touch));

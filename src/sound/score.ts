@@ -55,6 +55,7 @@ export function barScore(bar: Bar, programs: Map<number, number>, opts: ScoreOpt
       note.beat = spb;
       note.pos = barPos + n.beat;
     }
+    if (n.pan !== undefined) note.pan = n.pan;
     if (opts.legato && (n.role === "lead" || n.role === "counter" || n.role === "bass")) note.legato = true;
     if (opts.gestures && n.gesture) {
       note.gesture = n.gesture;

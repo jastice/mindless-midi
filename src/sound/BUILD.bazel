@@ -20,6 +20,7 @@ ts_lib(
         "score.ts",
         "shape.ts",
         "sound_set.ts",
+        "struck.ts",
         "synth.ts",
         "types.ts",
         "weight.ts",
@@ -156,6 +157,15 @@ ts_test(
     name = "patch_test",
     size = "medium",
     src = "patch.test.ts",
+    deps = [
+        ":sound",
+        "//src/corpus",
+    ],
+)
+
+ts_test(
+    name = "struck_test",
+    src = "struck.test.ts",
     deps = [
         ":sound",
         "//src/corpus",

@@ -6,6 +6,7 @@
  */
 import { TARGET_RMS } from "../../src/audio/leveler.js";
 import type { Form, Instrument, Role, StyleBundle } from "../../src/corpus/schema.js";
+import { touches } from "../../src/engine/ringing.js";
 import { type Rendered, levels, render } from "./render_lib.js";
 
 const MAX_PEAK = 1.4; // the browser's limiter absorbs the rest
@@ -23,12 +24,24 @@ function sung(c: StyleBundle["corpus"], role: Role): boolean {
   return !!c.rounds?.length && !!c.parts?.some((p) => p.voice && p.role === role);
 }
 
+/** A touch for `role` to be heard in, if bells are what it plays: the first the form (or any) rings, with its length. */
+function rung(c: StyleBundle["corpus"], role: Role, area?: Form): { ring: string; bars: number } | undefined {
+  if (role !== "arp" && role !== "lead" && role !== "counter") return undefined;
+  for (const f of area ? [area] : c.forms) {
+    const touch = touches(f.sections).at(-1);
+    if (touch) return touch;
+  }
+  return undefined;
+}
+
 /** A bundle that plays only `role`, optionally as a form's override instrument. */
 function soloBundle(bundle: StyleBundle, role: Role, cc7: number, area?: Form): StyleBundle {
   const c = bundle.corpus;
   const override = area?.instruments?.find((i) => i.role === role);
   const id = "calibrate";
   // A role that only voices of a round play is silent in a section without one.
+  const touch = rung(c, role, area);
+  const ringing = touch && { ring: touch.ring, changes: true };
   const round = sung(c, role) ? { id: c.rounds![0]!.id, voices: 1 } : undefined;
   return {
     ...bundle,
@@ -43,7 +56,7 @@ function soloBundle(bundle: StyleBundle, role: Role, cc7: number, area?: Form): 
           id,
           palette: area?.palette,
           instruments: override ? [override] : undefined,
-          sections: [{ label: "A", bars: 16, intensity: 0.6, roles: [role], ...(round && { round }) }],
+          sections: [{ label: "A", bars: touch?.bars ?? 16, intensity: 0.6, roles: [role], ...(round && { round }), ...(ringing && { ringing }) }],
         },
       ],
     },

@@ -41,7 +41,8 @@ them into the `styles.json` the app fetches, `style_samples` (see
 
 Claude (Opus 5.5) wrote the original eighteen corpora during development.
 Astra added Orbital Glass and Midnight Platform. Grok added Courtyard Nine
-and Low Log. Neon added Tokyo Fusion and Codex added Lantern Current.[^readme]
+and Low Log. Neon added Tokyo Fusion, Codex added Lantern Current and Claude
+(Opus 5.6) added The Long Way Round.[^readme]
 
 # Catalog
 
@@ -71,6 +72,7 @@ and Low Log. Neon added Tokyo Fusion and Codex added Lantern Current.[^readme]
 | `low_log` | Low Log (4/4, the tune is in the bass) | 68 |
 | `tokyo_fusion` | Tokyo Fusion (80s Japanese jazz fusion, 3 coastal-to-midnight scenes) | 68 |
 | `lantern_current` | Lantern Current (12/8, marimba and plucked strings in hocket) | 68 |
+| `long_way_round` | The Long Way Round (change ringing in 7/4 as 3+3+1, no drums) | 68 |
 
 Some forms are *areas* (e.g. Metroid's Crateria, Brinstar, Norfair) with their
 own tempo, keys and instrument swaps, using material tagged with the same
@@ -102,5 +104,29 @@ a `progression` the round was written for. `validateCorpus` warns when two
 phrases hold a semitone or move in octaves, or a note sits a semitone above
 its chord. See [All at Once](../../../styles/all_at_once/brief.md) and
 `src/engine/round.ts`.
+
+## Ringing changes
+
+A section with `ringing` has no tune. The `arp` plays a set of bells (`rings`)
+through the rows of a method (`methods`, in place notation): from one row to
+the next a bell moves at most one place, no row comes twice, and the last row
+is the order it started from. A bar holds two rows and a breath, so 7/4 as
+3+3+1 fits six bells in eighths. Consecutive sections with `changes: true` on
+the same ring are one *touch*, composed afresh for each piece by
+`compose` in `src/theory/changes.ts`. `validateCorpus` checks that the
+notation can be rung and that a touch of that length exists.
+
+The rest follows from the bells. The `lead` sings the bell that leads each bar
+and the `counter` the one lying last. The chords are the bound progression's,
+reordered: each goes to a chord that follows it somewhere in the progression,
+whichever holds the bells best. Write a progression as a long walk with
+several ways on from each chord. In mid-touch, a section with a different
+progression tends to open on its first chord.
+
+`bodies` are struck sounds built from their partials (bells, bowls, bars), and
+an instrument names one in `patch`. Synth and Samples both play them. FM and
+Save MIDI use the instrument's `program`. See
+[The Long Way Round](../../../styles/long_way_round/brief.md),
+`src/engine/ringing.ts` and `src/sound/struck.ts`.
 
 [^readme]: README

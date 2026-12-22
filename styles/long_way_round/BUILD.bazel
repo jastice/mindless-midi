@@ -1,0 +1,42 @@
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("//bazel:music.bzl", "music_style")
+load("//bazel:samples.bzl", "sample_kit")
+
+# There are no drums. A style still needs the ending's kick, crash and low tom.
+sample_kit(
+    name = "kit",
+    hits = {
+        "36": "@samples//danigb-samples/sample-pi-drums:drum_bass_soft",
+        "45": "@samples//danigb-samples/lm-2:conga-l",
+        "49": "@samples//danigb-samples/sample-pi-drums:drum_splash_soft",
+    },
+)
+
+music_style(
+    name = "style",
+    bank = 68,
+    brief = "brief.md",
+    color = "#8a7fb5",
+    corpus = "corpus.json",
+    kit = ":kit",
+    packs = [
+        "@samples//danigb-samples/dsmolken-double-bass-pizz",
+        "@samples//danigb-samples/splendid-grand-piano",
+        "@samples//gleitz-musyngkite/cello",
+        "@samples//gleitz-musyngkite/choir-aahs",
+        "@samples//gleitz-musyngkite/clarinet",
+        "@samples//gleitz-musyngkite/orchestral-harp",
+        "@samples//gleitz-musyngkite/string-ensemble-2",
+        "@samples//gleitz-musyngkite/tubular-bells",
+        "@samples//gleitz-musyngkite/viola",
+        "@samples//gleitz-musyngkite/voice-oohs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# For JS tests that read the raw corpus from runfiles.
+copy_to_bin(
+    name = "corpus",
+    srcs = ["corpus.json"],
+    visibility = ["//visibility:public"],
+)

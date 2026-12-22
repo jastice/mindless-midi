@@ -1,0 +1,1669 @@
+{
+  "title": "The Long Way Round",
+  "description": "Bells that may only trade places with their neighbours, ringing every order there is, once each, until they are home. The tune is what happens in between.",
+  "authors": [
+    "Claude (Opus 5.6)"
+  ],
+  "tempo": {
+    "min": 100,
+    "max": 110
+  },
+  "beatsPerBar": 7,
+  "beatGroups": [
+    3,
+    3,
+    1
+  ],
+  "swing": 0,
+  "swingUnit": "8th",
+  "humanize": 0.22,
+  "keys": [
+    {
+      "tonic": "F",
+      "mode": "ionian"
+    },
+    {
+      "tonic": "G",
+      "mode": "ionian"
+    },
+    {
+      "tonic": "Ab",
+      "mode": "ionian"
+    },
+    {
+      "tonic": "D",
+      "mode": "ionian"
+    }
+  ],
+  "instruments": [
+    {
+      "role": "arp",
+      "name": "Tower bells",
+      "program": 14,
+      "octave": 4,
+      "volume": 0.6,
+      "pan": 0,
+      "patch": "tower_bell"
+    },
+    {
+      "role": "lead",
+      "name": "Voices",
+      "program": 53,
+      "octave": 4,
+      "volume": 0.56,
+      "pan": -0.12
+    },
+    {
+      "role": "counter",
+      "name": "Viola",
+      "program": 41,
+      "octave": 3,
+      "volume": 0.4,
+      "pan": 0.3
+    },
+    {
+      "role": "pad",
+      "name": "Slow strings",
+      "program": 49,
+      "octave": 4,
+      "volume": 0.34,
+      "pan": 0
+    },
+    {
+      "role": "comp",
+      "name": "Harp",
+      "program": 46,
+      "octave": 4,
+      "volume": 0.46,
+      "pan": -0.32
+    },
+    {
+      "role": "bass",
+      "name": "Low cello",
+      "program": 42,
+      "octave": 2,
+      "volume": 0.46,
+      "pan": 0
+    }
+  ],
+  "bodies": [
+    {
+      "id": "tower_bell",
+      "hardness": 1.2,
+      "damp": 1.1,
+      "level": 0.42,
+      "strike": {
+        "level": 0.12,
+        "tone": 2800
+      },
+      "partials": [
+        {
+          "ratio": 0.5,
+          "level": 0.3,
+          "decay": 6,
+          "split": 0.25
+        },
+        {
+          "ratio": 1,
+          "level": 0.8,
+          "decay": 6.5,
+          "split": 0.45
+        },
+        {
+          "ratio": 1.19,
+          "level": 0.3,
+          "decay": 3.8,
+          "split": 0.7
+        },
+        {
+          "ratio": 1.5,
+          "level": 0.16,
+          "decay": 2.4
+        },
+        {
+          "ratio": 2,
+          "level": 1,
+          "decay": 3.2,
+          "split": 0.9
+        },
+        {
+          "ratio": 2.52,
+          "level": 0.22,
+          "decay": 1.5
+        },
+        {
+          "ratio": 3.01,
+          "level": 0.42,
+          "decay": 1.4,
+          "split": 1.3
+        },
+        {
+          "ratio": 4.17,
+          "level": 0.26,
+          "decay": 0.8
+        },
+        {
+          "ratio": 5.43,
+          "level": 0.15,
+          "decay": 0.45
+        },
+        {
+          "ratio": 6.8,
+          "level": 0.08,
+          "decay": 0.28
+        }
+      ]
+    },
+    {
+      "id": "handbell",
+      "hardness": 0.9,
+      "damp": 0.8,
+      "level": 0.42,
+      "strike": {
+        "level": 0.05,
+        "tone": 4200
+      },
+      "partials": [
+        {
+          "ratio": 1,
+          "level": 1,
+          "decay": 5,
+          "split": 0.4
+        },
+        {
+          "ratio": 2,
+          "level": 0.05,
+          "decay": 2
+        },
+        {
+          "ratio": 3,
+          "level": 0.42,
+          "decay": 1.9,
+          "split": 0.9
+        },
+        {
+          "ratio": 5.8,
+          "level": 0.1,
+          "decay": 0.5
+        },
+        {
+          "ratio": 8.6,
+          "level": 0.04,
+          "decay": 0.2
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "hunt_3",
+      "name": "Plain hunt on three",
+      "bells": 3,
+      "lead": "3.1.3.1.3.1"
+    },
+    {
+      "id": "bob_4",
+      "name": "Plain Bob Minimus",
+      "bells": 4,
+      "lead": "x.14.x.14.x.14.x.12"
+    },
+    {
+      "id": "bob_5",
+      "name": "Plain Bob Doubles",
+      "bells": 5,
+      "lead": "5.1.5.1.5.1.5.1.5.125",
+      "bob": "145",
+      "single": "123"
+    },
+    {
+      "id": "grandsire_5",
+      "name": "Grandsire Doubles",
+      "bells": 5,
+      "lead": "3.1.5.1.5.1.5.1.5.1",
+      "bob": "3.1",
+      "single": "3.123"
+    },
+    {
+      "id": "bob_7",
+      "name": "Plain Bob Triples",
+      "bells": 7,
+      "lead": "7.1.7.1.7.1.7.1.7.1.7.1.7.127",
+      "bob": "147"
+    },
+    {
+      "id": "grandsire_7",
+      "name": "Grandsire Triples",
+      "bells": 7,
+      "lead": "3.1.7.1.7.1.7.1.7.1.7.1.7.1",
+      "bob": "3.1",
+      "single": "3.123"
+    }
+  ],
+  "rings": [
+    {
+      "id": "three",
+      "steps": [
+        4,
+        2,
+        1,
+        0
+      ],
+      "cover": true,
+      "methods": [
+        "hunt_3"
+      ]
+    },
+    {
+      "id": "four",
+      "steps": [
+        5,
+        4,
+        2,
+        1,
+        0
+      ],
+      "cover": true,
+      "methods": [
+        "bob_4"
+      ]
+    },
+    {
+      "id": "five",
+      "steps": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "cover": true,
+      "methods": [
+        "bob_5",
+        "grandsire_5"
+      ]
+    },
+    {
+      "id": "eight",
+      "steps": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "cover": true,
+      "methods": [
+        "bob_7",
+        "grandsire_7"
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "id": "doorstep",
+      "mood": "home, nothing else yet",
+      "palette": "learning the ropes",
+      "chords": [
+        {
+          "symbol": "Isus2",
+          "beats": 7
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "mood": "four bells, a few easy turnings",
+      "palette": "learning the ropes",
+      "chords": [
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        }
+      ]
+    },
+    {
+      "id": "lanes",
+      "mood": "a long walk with a way on from every corner; the dominant never goes home",
+      "palette": "learning the ropes",
+      "chords": [
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "bVIImaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "bVIImaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        }
+      ]
+    },
+    {
+      "id": "homeward",
+      "mood": "the same corners, and now every dominant resolves",
+      "palette": "learning the ropes",
+      "chords": [
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "V7",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "bVIImaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "V7",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        }
+      ]
+    },
+    {
+      "id": "belfry",
+      "mood": "bright, stepwise, the whole scale",
+      "palette": "eight bells, open",
+      "chords": [
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "V",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj7",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "V",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii7",
+          "beats": 7
+        },
+        {
+          "symbol": "V7sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "V",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "ii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "V7sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "V",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj7",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "ii7",
+          "beats": 7
+        },
+        {
+          "symbol": "V",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        }
+      ]
+    },
+    {
+      "id": "old_year",
+      "mood": "minor ground under major bells; the dominant never goes home",
+      "palette": "half-muffled",
+      "chords": [
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "ii7",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "vi9",
+          "beats": 7
+        }
+      ]
+    },
+    {
+      "id": "new_year",
+      "mood": "the same bells, facing the other way: every dominant resolves",
+      "palette": "half-muffled",
+      "chords": [
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "bVIImaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "V7",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "iii7",
+          "beats": 7
+        },
+        {
+          "symbol": "IVadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "V7",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "ii9",
+          "beats": 7
+        },
+        {
+          "symbol": "IVmaj9",
+          "beats": 7
+        },
+        {
+          "symbol": "Iadd9",
+          "beats": 7
+        },
+        {
+          "symbol": "vi7",
+          "beats": 7
+        },
+        {
+          "symbol": "V9sus4",
+          "beats": 7
+        }
+      ]
+    }
+  ],
+  "motifs": [
+    {
+      "id": "two_steps",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 7,
+      "notes": [
+        {
+          "t": 0,
+          "d": 2.8,
+          "deg": 0,
+          "v": 0.62
+        },
+        {
+          "t": 3,
+          "d": 2.8,
+          "deg": 4,
+          "v": 0.46
+        },
+        {
+          "t": 6,
+          "d": 0.9,
+          "deg": 7,
+          "v": 0.38
+        }
+      ],
+      "palette": "learning the ropes"
+    },
+    {
+      "id": "step_in",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 7,
+      "notes": [
+        {
+          "t": 0,
+          "d": 5.6,
+          "deg": 0,
+          "v": 0.62
+        },
+        {
+          "t": 6,
+          "d": 0.9,
+          "deg": 0,
+          "v": 0.42,
+          "approach": true
+        }
+      ],
+      "palette": "learning the ropes"
+    },
+    {
+      "id": "pacing",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 14,
+      "notes": [
+        {
+          "t": 0,
+          "d": 5.7,
+          "deg": 0,
+          "v": 0.62
+        },
+        {
+          "t": 6,
+          "d": 0.9,
+          "deg": 4,
+          "v": 0.4
+        },
+        {
+          "t": 7,
+          "d": 2.8,
+          "deg": 0,
+          "v": 0.58
+        },
+        {
+          "t": 10,
+          "d": 2.8,
+          "deg": 2,
+          "v": 0.48
+        },
+        {
+          "t": 13,
+          "d": 0.9,
+          "deg": 4,
+          "v": 0.4
+        }
+      ],
+      "palette": "learning the ropes"
+    },
+    {
+      "id": "ground",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 7,
+      "notes": [
+        {
+          "t": 0,
+          "d": 6.8,
+          "deg": 0,
+          "v": 0.74
+        }
+      ]
+    },
+    {
+      "id": "one_bow",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 7,
+      "notes": [
+        {
+          "t": 0,
+          "d": 5.8,
+          "deg": 0,
+          "v": 0.74
+        },
+        {
+          "t": 6,
+          "d": 0.95,
+          "deg": 0,
+          "v": 0.5,
+          "approach": true
+        }
+      ]
+    },
+    {
+      "id": "two_bows",
+      "role": "bass",
+      "anchor": "chord",
+      "lengthBeats": 7,
+      "notes": [
+        {
+          "t": 0,
+          "d": 5.8,
+          "deg": 0,
+          "v": 0.74
+        },
+        {
+          "t": 6,
+          "d": 0.95,
+          "deg": 4,
+          "v": 0.5
+        }
+      ]
+    }
+  ],
+  "comping": [
+    {
+      "id": "held",
+      "role": "pad",
+      "voicing": "spread",
+      "lengthBeats": 7,
+      "strum": 0,
+      "hits": [
+        {
+          "t": 0,
+          "d": 6.9,
+          "v": 0.55
+        }
+      ]
+    },
+    {
+      "id": "held_close",
+      "role": "pad",
+      "voicing": "open",
+      "lengthBeats": 7,
+      "strum": 0,
+      "hits": [
+        {
+          "t": 0,
+          "d": 6.9,
+          "v": 0.52
+        }
+      ]
+    },
+    {
+      "id": "in_the_breath",
+      "role": "comp",
+      "voicing": "close",
+      "lengthBeats": 7,
+      "strum": 0.04,
+      "hits": [
+        {
+          "t": 0,
+          "d": 2.7,
+          "v": 0.5
+        },
+        {
+          "t": 6,
+          "d": 0.9,
+          "v": 0.38
+        }
+      ],
+      "palette": "learning the ropes"
+    },
+    {
+      "id": "second_row",
+      "role": "comp",
+      "voicing": "open",
+      "lengthBeats": 7,
+      "strum": 0.05,
+      "hits": [
+        {
+          "t": 3,
+          "d": 2.8,
+          "v": 0.46
+        },
+        {
+          "t": 6,
+          "d": 0.9,
+          "v": 0.34
+        }
+      ],
+      "palette": "learning the ropes"
+    },
+    {
+      "id": "slow_spread",
+      "role": "comp",
+      "voicing": "spread",
+      "lengthBeats": 7,
+      "strum": 0.5,
+      "hits": [
+        {
+          "t": 0,
+          "d": 5.6,
+          "v": 0.46
+        }
+      ],
+      "palette": "eight bells, open"
+    },
+    {
+      "id": "slow_spread_twice",
+      "role": "comp",
+      "voicing": "open",
+      "lengthBeats": 7,
+      "strum": 0.375,
+      "hits": [
+        {
+          "t": 0,
+          "d": 2.8,
+          "v": 0.5
+        },
+        {
+          "t": 3,
+          "d": 3.8,
+          "v": 0.4
+        }
+      ],
+      "palette": "eight bells, open"
+    },
+    {
+      "id": "one_lamp",
+      "role": "comp",
+      "voicing": "open",
+      "lengthBeats": 7,
+      "strum": 0.06,
+      "hits": [
+        {
+          "t": 0,
+          "d": 5.5,
+          "v": 0.46
+        }
+      ],
+      "palette": "half-muffled"
+    },
+    {
+      "id": "one_lamp_late",
+      "role": "comp",
+      "voicing": "close",
+      "lengthBeats": 7,
+      "strum": 0.05,
+      "hits": [
+        {
+          "t": 3,
+          "d": 2.9,
+          "v": 0.42
+        },
+        {
+          "t": 6,
+          "d": 0.9,
+          "v": 0.32
+        }
+      ],
+      "palette": "half-muffled"
+    }
+  ],
+  "drums": [],
+  "forms": [
+    {
+      "id": "three_four_five",
+      "palette": "learning the ropes",
+      "tempo": {
+        "min": 124,
+        "max": 134
+      },
+      "keys": [
+        {
+          "tonic": "G",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "A",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "C",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "D",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "Bb",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "G",
+          "mode": "mixolydian"
+        },
+        {
+          "tonic": "D",
+          "mode": "mixolydian"
+        },
+        {
+          "tonic": "A",
+          "mode": "mixolydian"
+        }
+      ],
+      "instruments": [
+        {
+          "role": "arp",
+          "name": "Handbells",
+          "program": 14,
+          "octave": 5,
+          "volume": 0.56,
+          "pan": 0,
+          "patch": "handbell"
+        },
+        {
+          "role": "lead",
+          "name": "Clarinet",
+          "program": 71,
+          "octave": 4,
+          "volume": 0.56,
+          "pan": -0.15
+        },
+        {
+          "role": "counter",
+          "name": "Cello",
+          "program": 42,
+          "octave": 3,
+          "volume": 0.42,
+          "pan": 0.28
+        },
+        {
+          "role": "pad",
+          "name": "Slow strings",
+          "program": 49,
+          "octave": 4,
+          "volume": 0.3,
+          "pan": 0
+        },
+        {
+          "role": "comp",
+          "name": "Piano",
+          "program": 0,
+          "octave": 4,
+          "volume": 0.48,
+          "pan": -0.1
+        },
+        {
+          "role": "bass",
+          "name": "Double bass",
+          "program": 32,
+          "octave": 2,
+          "volume": 0.48,
+          "pan": 0
+        }
+      ],
+      "sections": [
+        {
+          "label": "rounds on three",
+          "bars": 2,
+          "intensity": 0.34,
+          "roles": [
+            "arp"
+          ],
+          "ringing": {
+            "ring": "three"
+          },
+          "progression": "doorstep"
+        },
+        {
+          "label": "three bells, six rows",
+          "bars": 3,
+          "intensity": 0.38,
+          "roles": [
+            "arp"
+          ],
+          "ringing": {
+            "ring": "three",
+            "changes": true
+          },
+          "progression": "doorstep"
+        },
+        {
+          "label": "rounds on four",
+          "bars": 2,
+          "intensity": 0.38,
+          "roles": [
+            "arp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "four"
+          },
+          "progression": "garden"
+        },
+        {
+          "label": "four bells, twenty-four",
+          "bars": 12,
+          "intensity": 0.46,
+          "roles": [
+            "arp",
+            "lead",
+            "bass",
+            "pad"
+          ],
+          "ringing": {
+            "ring": "four",
+            "changes": true
+          },
+          "progression": "garden"
+        },
+        {
+          "label": "rounds on five",
+          "bars": 2,
+          "intensity": 0.46,
+          "roles": [
+            "arp",
+            "bass",
+            "pad"
+          ],
+          "ringing": {
+            "ring": "five"
+          },
+          "progression": "lanes"
+        },
+        {
+          "label": "setting out",
+          "bars": 20,
+          "intensity": 0.54,
+          "roles": [
+            "arp",
+            "lead",
+            "bass",
+            "comp"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true
+          },
+          "progression": "lanes"
+        },
+        {
+          "label": "lost",
+          "bars": 10,
+          "intensity": 0.42,
+          "roles": [
+            "arp",
+            "counter",
+            "pad"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true
+          },
+          "progression": "lanes"
+        },
+        {
+          "label": "still lost",
+          "bars": 10,
+          "intensity": 0.62,
+          "roles": [
+            "arp",
+            "lead",
+            "counter",
+            "comp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true
+          },
+          "progression": "lanes"
+        },
+        {
+          "label": "the way home",
+          "bars": 20,
+          "intensity": 0.88,
+          "roles": [
+            "arp",
+            "lead",
+            "counter",
+            "pad",
+            "comp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true
+          },
+          "progression": "homeward"
+        },
+        {
+          "label": "rounds",
+          "bars": 4,
+          "intensity": 0.5,
+          "roles": [
+            "arp",
+            "pad",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five"
+          },
+          "progression": "homeward"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "palette": "eight bells, open",
+      "sections": [
+        {
+          "label": "rounds",
+          "bars": 4,
+          "intensity": 0.5,
+          "roles": [
+            "arp"
+          ],
+          "ringing": {
+            "ring": "eight"
+          },
+          "progression": "belfry"
+        },
+        {
+          "label": "go",
+          "bars": 14,
+          "intensity": 0.56,
+          "roles": [
+            "arp",
+            "pad",
+            "lead"
+          ],
+          "ringing": {
+            "ring": "eight",
+            "changes": true
+          },
+          "progression": "belfry"
+        },
+        {
+          "label": "wide",
+          "bars": 14,
+          "intensity": 0.74,
+          "roles": [
+            "arp",
+            "lead",
+            "counter",
+            "pad",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "eight",
+            "changes": true
+          },
+          "progression": "belfry"
+        },
+        {
+          "label": "the far end",
+          "bars": 7,
+          "intensity": 0.46,
+          "roles": [
+            "arp",
+            "counter",
+            "comp"
+          ],
+          "ringing": {
+            "ring": "eight",
+            "changes": true
+          },
+          "progression": "belfry"
+        },
+        {
+          "label": "all in",
+          "bars": 21,
+          "intensity": 0.95,
+          "roles": [
+            "arp",
+            "lead",
+            "counter",
+            "pad",
+            "comp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "eight",
+            "changes": true
+          },
+          "progression": "belfry"
+        },
+        {
+          "label": "stand",
+          "bars": 4,
+          "intensity": 0.6,
+          "roles": [
+            "arp",
+            "pad",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "eight"
+          },
+          "progression": "belfry"
+        }
+      ]
+    },
+    {
+      "id": "new_years_eve",
+      "palette": "half-muffled",
+      "tempo": {
+        "min": 96,
+        "max": 104
+      },
+      "keys": [
+        {
+          "tonic": "F",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "G",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "E",
+          "mode": "ionian"
+        },
+        {
+          "tonic": "Eb",
+          "mode": "ionian"
+        }
+      ],
+      "instruments": [
+        {
+          "role": "arp",
+          "name": "Tower bells",
+          "program": 14,
+          "octave": 4,
+          "volume": 0.6,
+          "pan": 0,
+          "patch": "tower_bell"
+        },
+        {
+          "role": "lead",
+          "name": "Choir",
+          "program": 52,
+          "octave": 4,
+          "volume": 0.54,
+          "pan": -0.1
+        },
+        {
+          "role": "counter",
+          "name": "Cello",
+          "program": 42,
+          "octave": 3,
+          "volume": 0.42,
+          "pan": 0.28
+        },
+        {
+          "role": "pad",
+          "name": "Slow strings",
+          "program": 49,
+          "octave": 4,
+          "volume": 0.34,
+          "pan": 0
+        },
+        {
+          "role": "comp",
+          "name": "Piano",
+          "program": 0,
+          "octave": 3,
+          "volume": 0.44,
+          "pan": -0.15
+        },
+        {
+          "role": "bass",
+          "name": "Low cello",
+          "program": 42,
+          "octave": 2,
+          "volume": 0.46,
+          "pan": 0
+        }
+      ],
+      "sections": [
+        {
+          "label": "half-muffled rounds",
+          "bars": 4,
+          "intensity": 0.32,
+          "roles": [
+            "arp"
+          ],
+          "ringing": {
+            "ring": "five",
+            "muffled": true
+          },
+          "progression": "old_year"
+        },
+        {
+          "label": "the old year",
+          "bars": 20,
+          "intensity": 0.38,
+          "roles": [
+            "arp",
+            "counter",
+            "pad"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true,
+            "muffled": true
+          },
+          "progression": "old_year"
+        },
+        {
+          "label": "everything in it",
+          "bars": 15,
+          "intensity": 0.56,
+          "roles": [
+            "arp",
+            "lead",
+            "counter",
+            "comp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true,
+            "muffled": true
+          },
+          "progression": "old_year"
+        },
+        {
+          "label": "a minute to",
+          "bars": 4,
+          "intensity": 0.34,
+          "roles": [
+            "arp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true,
+            "muffled": true
+          },
+          "progression": "old_year"
+        },
+        {
+          "label": "the new year",
+          "bars": 21,
+          "intensity": 0.92,
+          "roles": [
+            "arp",
+            "lead",
+            "counter",
+            "pad",
+            "comp",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five",
+            "changes": true
+          },
+          "progression": "new_year"
+        },
+        {
+          "label": "rounds",
+          "bars": 4,
+          "intensity": 0.56,
+          "roles": [
+            "arp",
+            "pad",
+            "bass"
+          ],
+          "ringing": {
+            "ring": "five"
+          },
+          "progression": "new_year"
+        }
+      ]
+    }
+  ],
+  "melody": {
+    "density": 0.2,
+    "low": 57,
+    "high": 79,
+    "phraseBars": 1,
+    "stepwise": 0.8,
+    "restProbability": 0,
+    "ornament": 0
+  },
+  "ending": {
+    "ritardando": 0.24
+  }
+}

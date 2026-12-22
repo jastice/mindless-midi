@@ -3,11 +3,18 @@ load("//bazel:ts.bzl", "ts_lib", "ts_test")
 ts_lib(
     name = "theory",
     srcs = [
+        "changes.ts",
         "rng.ts",
         "seed.ts",
         "theory.ts",
     ],
     visibility = ["//visibility:public"],
+)
+
+ts_test(
+    name = "changes_test",
+    src = "changes.test.ts",
+    deps = [":theory"],
 )
 
 ts_test(

@@ -5,6 +5,8 @@
  */
 import type { Kit, Patch } from "./patch.js";
 import { DRUM_LANES, type Role, type Round, StyleCorpus } from "./schema.js";
+import { type MethodSpec, compose, leadsOf } from "../theory/changes.js";
+import { Rng } from "../theory/rng.js";
 import { type ModeName, chordPitchClasses, degreeToMidi, mod, modeScale, parseRoman } from "../theory/theory.js";
 import { nameAt, nameCount } from "./names.js";
 
@@ -245,6 +247,79 @@ function checkRounds(c: StyleCorpus, errors: string[], warnings: string[]): void
   }
 }
 
+/** Bells: the methods can be rung, the rings have methods for them, and every touch a form asks for exists. */
+function checkRinging(c: StyleCorpus, errors: string[], warnings: string[]): void {
+  const bpb = c.beatsPerBar;
+  const methods = new Map((c.methods ?? []).map((m) => [m.id, m]));
+  /** Rows in a lead, of the methods that can be rung. */
+  const leads = new Map<string, number>();
+  if (methods.size !== (c.methods?.length ?? 0)) errors.push("methods: two have the same id");
+  c.methods?.forEach((m, i) => {
+    const where = `methods[${i}] "${m.id}"`;
+    try {
+      const all = leadsOf(m);
+      const plain = all.get("plain")!;
+      for (const [call, changes] of all) if (changes.some((x, k) => k % 2 === 1 && x[0] !== 0)) errors.push(`${where}: in a ${call} lead a second change moves the bell in place 1, so no one bell leads the bar`);
+      if (plain.length % 2) errors.push(`${where}: a lead of ${plain.length} rows ends in the middle of a bar`);
+      else leads.set(m.id, plain.length);
+    } catch (e) {
+      errors.push(`${where}: ${(e as Error).message}`);
+    }
+  });
+  const rings = new Map((c.rings ?? []).map((r) => [r.id, r]));
+  if (rings.size !== (c.rings?.length ?? 0)) errors.push("rings: two have the same id");
+  c.rings?.forEach((r, i) => {
+    const where = `rings[${i}] "${r.id}"`;
+    if (r.steps.some((s, k) => k > 0 && s >= r.steps[k - 1]!)) errors.push(`${where}: steps go down from the treble, each bell lower than the last`);
+    const working = r.steps.length - (r.cover ? 1 : 0);
+    for (const id of r.methods) {
+      const m = methods.get(id);
+      if (!m) errors.push(`${where}: unknown method "${id}"`);
+      else if (m.bells !== working) errors.push(`${where}: method "${id}" is for ${m.bells} bells, and ${working} change here`);
+    }
+    if (new Set(r.methods.map((id) => leads.get(id))).size > 1) errors.push(`${where}: its methods have leads of different lengths`);
+  });
+  const usedRings = new Set<string>();
+  const known = new Map<string, boolean>();
+  const comesRound = (m: MethodSpec & { id: string }, n: number): boolean => {
+    const key = `${m.id}:${n}`;
+    if (!known.has(key)) known.set(key, compose(m, n, new Rng(key)) !== undefined);
+    return known.get(key)!;
+  };
+  c.forms.forEach((f, i) => {
+    /** Bars of the touch being rung, up to section j. */
+    let bars = 0;
+    f.sections.forEach((s, j) => {
+      const p = s.ringing;
+      if (!p) return;
+      const where = `forms[${i}].sections[${j}].ringing`;
+      if (c.parts) errors.push(`${where}: ringing is for styles without parts`);
+      if (s.hocket) errors.push(`${where}: the bells are the arp, so there is no line to hocket`);
+      if (bpb < 4) errors.push(`${where}: two rows need at least 4 beats in a bar`);
+      if (!s.roles.includes("arp")) errors.push(`${where}: needs the arp role, which rings the bells`);
+      const ring = rings.get(p.ring);
+      if (!ring) return void errors.push(`${where}: unknown ring "${p.ring}"`);
+      usedRings.add(ring.id);
+      if (s.progression === undefined) warnings.push(`${where}: bind a progression for the bells to walk through`);
+      const walk = c.progressions.find((x) => x.id === s.progression);
+      if (walk && walk.chords.some((x) => x.beats !== walk.chords[0]!.beats || x.beats % bpb)) errors.push(`${where}: the chords of "${walk.id}" last different times or parts of a bar; the bells need them equal and whole`);
+      if (!p.changes) return;
+      bars += s.bars;
+      const next = f.sections[j + 1]?.ringing;
+      if (next?.changes && next.ring === p.ring) return;
+      for (const id of ring.methods) {
+        const m = methods.get(id);
+        const lead = leads.get(id);
+        if (!m || !lead || m.bells !== ring.steps.length - (ring.cover ? 1 : 0)) continue;
+        if ((2 * bars) % lead) errors.push(`${where}: the touch ends after ${2 * bars} rows, in the middle of a ${lead}-row lead of "${id}"`);
+        else if (!comesRound(m, (2 * bars) / lead)) errors.push(`${where}: no touch of ${2 * bars} rows of "${id}" is true and comes round`);
+      }
+      bars = 0;
+    });
+  });
+  for (const id of rings.keys()) if (!usedRings.has(id)) warnings.push(`rings "${id}": no section rings it`);
+}
+
 export function validateCorpus(input: unknown): ValidationResult {
   const parsed = StyleCorpus.safeParse(input);
   if (!parsed.success) {
@@ -286,6 +361,11 @@ export function validateCorpus(input: unknown): ValidationResult {
 
   const patches = new Set((c.patches ?? []).map((p) => p.id));
   const patched = new Set<string>();
+  c.bodies?.forEach((b, i) => {
+    uniq("patch", b.id);
+    patches.add(b.id);
+    if (b.partials.every((p) => p.decay > 9)) warnings.push(`bodies[${i}] "${b.id}": every partial rings past the 9 s a note may last`);
+  });
   (c.patches ?? []).forEach((p, i) => {
     uniq("patch", p.id);
     for (const w of patchWarnings(p)) warnings.push(`patches[${i}] "${p.id}": ${w}`);
@@ -299,6 +379,7 @@ export function validateCorpus(input: unknown): ValidationResult {
   c.instruments.forEach((inst, i) => checkPatch(`instruments[${i}]`, inst));
   checkParts(c, patches, patched, errors, warnings);
   checkRounds(c, errors, warnings);
+  checkRinging(c, errors, warnings);
   if (c.synthKit) for (const w of kitWarnings(c.synthKit)) warnings.push(`synthKit: ${w}`);
 
   c.progressions.forEach((p, i) => {
@@ -347,13 +428,15 @@ export function validateCorpus(input: unknown): ValidationResult {
     if (!any) errors.push(`drums[${i}] "${p.id}": all lanes empty`);
   });
 
+  // Where bells ring, the arp and the voices have the changes for their material.
+  const rung = (role: Role) => c.forms.every((f) => f.sections.every((s) => s.ringing || !s.roles.includes(role))) && c.rings !== undefined;
   // A role whose parts are all voices has the rounds for its material.
   const sings = (role: Role) => c.parts?.some((p) => p.voice && p.role === role) === true && c.parts.every((p) => p.voice || p.role !== role);
   const needs: Record<Role, () => boolean> = {
-    lead: () => c.motifs.some((m) => m.role === "lead") || sings("lead"),
-    counter: () => sings("counter") || c.motifs.some((m) => m.role === "counter" || m.role === "lead")
+    lead: () => c.motifs.some((m) => m.role === "lead") || sings("lead") || rung("lead"),
+    counter: () => sings("counter") || rung("counter") || c.motifs.some((m) => m.role === "counter" || m.role === "lead")
       || c.forms.every((f) => f.sections.every((s) => !s.roles.includes("counter") || s.hocket)),
-    arp: () => c.motifs.some((m) => m.role === "arp"),
+    arp: () => c.motifs.some((m) => m.role === "arp") || rung("arp"),
     bass: () => c.motifs.some((m) => m.role === "bass"),
     pad: () => c.comping.some((p) => p.role === "pad"),
     comp: () => c.comping.some((p) => p.role === "comp"),

@@ -176,6 +176,44 @@ export const NamedPatch = Patch.extend({
 });
 export type NamedPatch = z.infer<typeof NamedPatch>;
 
+// --- Struck bodies --------------------------------------------------------
+
+export const Body = z
+  .object({
+    partials: z
+      .array(
+        z.object({
+          ratio: z.number().min(0.1).max(20).describe("Frequency as a multiple of the written note's. Whole numbers fuse into one harmonic tone; the others are what makes metal, glass and wood."),
+          level: z.number().min(0).max(1).describe("Level at a full strike, against the others."),
+          decay: seconds(0.02, 12).describe("Seconds to fall 60 dB for a note on middle C, if it is left to ring. Two octaves up rings half as long. Low partials outlast high ones."),
+          split: z.number().min(0).max(8).optional().describe("Hz between the two halves of the partial. Nothing cast is perfectly round, so each mode is a pair, and the pair beats. 0.3-1.5 is alive, 3+ warbles. Omit for a pure one."),
+        }),
+      )
+      .min(1)
+      .max(12)
+      .describe(
+        "The modes the body rings in. An English church bell, against its strike note: hum 0.5, prime 1, tierce 1.2 (a minor third, whatever key it is in), quint 1.5, nominal 2, then about 2.5, 3, 4.2 and 5.4. " +
+          "A handbell: 1 and 3, little else. A bar (marimba) 1, 4, 10; a bowl 1, 2.8, 5.4; a tube 1, 2.76, 5.4, 8.9.",
+      ),
+    hardness: z.number().min(0).max(2).describe("How much of the brightness is in the strike: 0 sounds the same at any velocity, 1 loses its upper partials as it is struck softly, 2 is a felt mallet or a leather muffle at low velocities."),
+    strike: z
+      .object({
+        level: z.number().min(0).max(1).describe("Level of the knock. 0.05-0.2."),
+        tone: z.number().min(100).max(12000).describe("Centre of its band, Hz. 600 is wood, 3000 is iron on bronze."),
+      })
+      .optional()
+      .describe("The sound of what hits it: a few milliseconds of noise. Omit for none."),
+    damp: seconds(0.02, 6).describe("Seconds for it to fall silent once the note ends. 0.05 is a hand on the metal, 0.5 a clapper resting on it, 4 lets it ring."),
+    level: z.number().min(0).max(1.5).describe("Output level before the mix. 0.3-0.5."),
+  })
+  .describe("A struck object as the sum of the modes it rings in: bells, bowls, bars, glasses. It has no oscillator or filter, and a note's place in the room (`pan`, where the arranger gives one) is kept.");
+export type Body = z.infer<typeof Body>;
+
+export const NamedBody = Body.extend({
+  id: z.string().describe("Name an instrument refers to in its `patch` field, e.g. 'tenor_bell'. Not the id of a patch."),
+});
+export type NamedBody = z.infer<typeof NamedBody>;
+
 // --- Drum kits ----------------------------------------------------------
 
 export const KitPerc = z.object({

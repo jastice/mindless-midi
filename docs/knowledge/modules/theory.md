@@ -16,6 +16,7 @@ Bazel target `//src/theory`, test `//src/theory:theory_test`.
 | --- | --- |
 | `rng.ts` | sfc32 PRNG with helpers. `fork(label)` derives an independent stream so adding a decision in one part of the arranger doesn't reshuffle every other part. |
 | `seed.ts` | Human-friendly session seeds made of three music words, e.g. `mellow-tritone-waltz`. Any string works as a seed; this only makes generated ones readable. |
+| `changes.ts` | Change ringing: place notation, leads and calls, and `compose`, which finds a true touch of a given length from rounds to rounds. |
 | `theory.ts` | Pitch classes, modes, roman-numeral chord parsing, chord-scales, scale-degree arithmetic, voice-leading. |
 
 ## Conventions (from `theory.ts`)

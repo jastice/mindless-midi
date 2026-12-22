@@ -304,6 +304,16 @@ code { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 
 .chords .roman { font-size: 13px; vertical-align: super; color: var(--soft); margin-left: 2px; }
 .chords .sep { color: var(--soft); margin: 0 12px; }
 
+/* The way round, while bells are ringing: every row of the touch, and one bell's path through them. */
+.bells { margin: 14px 0 4px; }
+.bells[hidden] { display: none; }
+#bells-line { display: block; width: 100%; height: 92px; }
+.bells figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; padding-top: 6px; color: var(--soft); }
+.bells .row { display: flex; gap: 0.55em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bells .row b { font-weight: 600; opacity: 0.45; }
+.bells .row b.followed { box-shadow: 0 2px 0 var(--spot); }
+.bells .row b.struck { opacity: 1; color: var(--spot); }
+
 .prog { margin-top: 14px; }
 /* A taller target around the thin bar, which marks the piece's sections; drag over it and let go to jump. */
 .track { position: relative; z-index: 1; padding: 9px 0; margin: -9px 0; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }

@@ -25,6 +25,7 @@ STYLES = [
     "low_log",
     "tokyo_fusion",
     "lantern_current",
+    "long_way_round",
 ]
 
 style_pack(

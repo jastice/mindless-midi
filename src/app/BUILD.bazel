@@ -1,6 +1,6 @@
 load("@aspect_rules_esbuild//esbuild:defs.bzl", "esbuild")
 load("//bazel:stamp.bzl", "stamp_build_info")
-load("//bazel:ts.bzl", "ts_lib")
+load("//bazel:ts.bzl", "ts_lib", "ts_test")
 
 # Playback without a page: the scheduler and engines, and the media-key anchor.
 # Shared with other front ends (//src/mighty).
@@ -24,6 +24,7 @@ ts_lib(
     srcs = [
         "app.ts",
         "assets.d.ts",
+        "bells.ts",
         "roll.ts",
     ],
     deps = [
@@ -34,6 +35,15 @@ ts_lib(
         "//src/engine",
         "//src/sound",
         "//src/theory",
+    ],
+)
+
+ts_test(
+    name = "bells_test",
+    src = "bells.test.ts",
+    deps = [
+        ":app",
+        "//src/engine",
     ],
 )
 

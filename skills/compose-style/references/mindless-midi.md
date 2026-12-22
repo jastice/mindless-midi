@@ -19,6 +19,8 @@ Mindless Midi styles have access to expressive features that 4/4 club sets do no
   - `melody.trill` (`0..1`) adds baroque/classical upper-neighbor trills on long lead notes.
   - `ending.ritardando` (`0..0.5`, e.g. `0.2–0.35` for acoustic/chamber styles, `0` for chip/electronic) slows the final bar smoothly into the cadence. *(Gotcha: if your bass motifs use `g: "slide"` gestures, combining `ritardando > 0` with bass slides can trigger a `piece.ts` timing-order assertion in `//src/engine:engine_test` — prefer `ritardando: 0` on slide-heavy bass styles, or verify `//src/engine:engine_test` early.)*
   - `ending.picardy: true` resolves minor-mode pieces onto a major tonic chord.
+- **Ringing changes:** Give a section `ringing: { ring, changes, muffled }` and the `arp` rings bells through a method (`methods`, `rings`) while `lead` and `counter` sing the bells that lead and lie last, over chords the bells pick from the section's `progression`. No motifs are needed for those roles. See `styles/long_way_round`.
+- **Struck `bodies`:** Bells, bowls and bars as a list of partials (`ratio`, `level`, `decay`, `split`). Name one in an instrument's `patch`. Keep hums and low partials modest when many notes ring at once: they add up to a cluster under the chords.
 - **Role-based arrangement:** Omit `parts`, `arrangement`, `moves`, and `names`. Write one `Instrument` per active role (`lead`, `counter`, `arp`, `pad`, `comp`, `bass`, `drums`), and control texture through each section's `roles: [...]`, `intensity`, and motif/comp/drum variety.
 
 ## 2. Picking Instruments for Multi-Engine Quality

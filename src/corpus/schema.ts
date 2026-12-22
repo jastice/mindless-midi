@@ -9,7 +9,7 @@ import { z } from "zod";
 import { CHORD_SUFFIXES, MODE_NAMES, TONIC_NAMES, VOICINGS } from "../theory/theory.js";
 
 import { DRUM_LANES, type DrumLane, GESTURES, type Gesture, ROLES, type Role } from "./constants.js";
-import { Kit, NamedPatch } from "./patch.js";
+import { Kit, NamedBody, NamedPatch } from "./patch.js";
 import type { SampleKit } from "./pack.js";
 
 export { DRUM_LANES, GESTURES, ROLES, type DrumLane, type Gesture, type Role };
@@ -40,7 +40,7 @@ export const Instrument = z
       .string()
       .optional()
       .describe(
-        "Id of one of the style's `patches`: the designed sound this instrument plays in the synth, instead of the stock sound of `program`. Not for drums (they play the style's `synthKit`). " +
+        "Id of one of the style's `patches` or `bodies`: the designed sound this instrument plays in the synth, instead of the stock sound of `program`. Not for drums (they play the style's `synthKit`). " +
           "Still give a `program` of the same family: players without patches use it, and it decides which gestures the arranger writes (38 or 39, synth bass, for a patch that should get slides and accents).",
       ),
     volume: unit.describe("Mix level 0..1."),
@@ -166,6 +166,37 @@ export const Round = z
   .describe("A tune sung as a round (a canon): played as written, by parts marked `voice`, each a phrase behind the last.");
 export type Round = z.infer<typeof Round>;
 
+export const Method = z
+  .object({
+    id: z.string(),
+    name: z.string().describe("What ringers call it, e.g. 'Plain Bob Doubles'. Shown to listeners."),
+    bells: z.number().int().min(3).max(9).describe("How many bells change places. A cover bell, which stays last, is not counted."),
+    lead: z
+      .string()
+      .describe(
+        "The changes of one lead in place notation, separated by dots: the places that stand still, or 'x' when every pair swaps, e.g. '5.1.5.1.5.1.5.1.5.125'. " +
+          "An even number of them, and every second one keeps place 1, so that one bell leads both rows of a bar.",
+      ),
+    bob: z.string().optional().describe("The changes that replace the last ones of the lead when a bob is called, e.g. '145'. Omit for none."),
+    single: z.string().optional().describe("The same for a single, e.g. '123'."),
+  })
+  .describe("A method of change ringing: a cycle of neighbour swaps that brings the bells through many orders and back.");
+export type Method = z.infer<typeof Method>;
+
+export const Ring = z
+  .object({
+    id: z.string(),
+    steps: z
+      .array(z.number().int().min(0).max(9))
+      .min(3)
+      .max(10)
+      .describe("The bells from highest to lowest, as scale steps above the key's tonic (0 = tonic, 7 = the octave). They hold these pitches through the piece whatever the chords do."),
+    cover: z.boolean().optional().describe("The last bell is a cover: it strikes last in every row while the others change over it. Make it the tonic."),
+    methods: z.array(z.string()).min(1).describe("Ids of the methods this ring may ring, of leads equally long. A piece draws one."),
+  })
+  .describe("A set of bells and what it can ring.");
+export type Ring = z.infer<typeof Ring>;
+
 export const Section = z.object({
   label: z.string().describe("e.g. intro, A, B, bridge, breakdown, outro. Sections sharing a label share material."),
   bars: z.number().int().min(1).max(32),
@@ -186,6 +217,24 @@ export const Section = z.object({
     })
     .optional()
     .describe("Sing a round in this section, in a style with parts marked `voice`. Bind a `progression` it was written for."),
+  ringing: z
+    .object({
+      ring: z.string().describe("Id of one of the style's `rings`."),
+      changes: z
+        .boolean()
+        .optional()
+        .describe(
+          "Ring changes. Consecutive sections that change on the same ring are one touch: it starts from rounds, never rings a row twice, and is home on its last row, so together they last a whole number of leads (two rows to a bar). " +
+            "Omit for rounds, the bells in order, over the first chord of the section's progression.",
+        ),
+      muffled: z.boolean().optional().describe("Half-muffled: every second row is struck through leather, an echo of the one before."),
+    })
+    .optional()
+    .describe(
+      "Ring bells in this section: the arp plays them, two rows to a bar with a breath after. While they change, the lead (if in) sings the bell that leads each bar and the counter the one lying last, " +
+        "and the chords are those of the section's progression in an order the bells choose: from each chord to one that follows it somewhere in the progression, whichever holds the bells best. " +
+        "So write such a progression as a long walk with many ways on from each chord. In styles without parts.",
+    ),
   progression: z
     .string()
     .optional()
@@ -359,6 +408,9 @@ export const StyleCorpus = z.object({
   arrangement: Arrangement.optional().describe("Rates for a style with `parts`. Omit for the defaults."),
   moves: Moves.optional().describe("Sweeps, builds, risers and stutters, for a style with `parts`. Omit for none."),
   names: NameTheme.optional().describe("Track titles for a set of this style. Omit to title tracks by the style's title and a number."),
+  methods: z.array(Method).min(1).optional().describe("Methods of change ringing for the style's rings."),
+  rings: z.array(Ring).min(1).optional().describe("Sets of bells for sections with `ringing`."),
+  bodies: z.array(NamedBody).optional().describe("The style's own struck sounds (bells, bowls, bars), which instruments name in `patch`."),
   authors: z
     .array(z.string().min(1))
     .min(1)

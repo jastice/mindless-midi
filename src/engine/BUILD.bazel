@@ -11,6 +11,7 @@ ts_lib(
         "moves.ts",
         "parts.ts",
         "piece.ts",
+        "ringing.ts",
         "round.ts",
         "set.ts",
         "types.ts",
@@ -43,6 +44,17 @@ ts_test(
         "//styles:claudia",
         "//styles/all_at_once:corpus",
     ],
+    deps = [
+        ":engine",
+        "//src/corpus",
+        "//src/theory",
+    ],
+)
+
+ts_test(
+    name = "ringing_test",
+    src = "ringing.test.ts",
+    data = ["//styles"],
     deps = [
         ":engine",
         "//src/corpus",

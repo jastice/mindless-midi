@@ -5,7 +5,7 @@ Vibes, Retro Games, Lo-fi Hip Hop, Jazz Piano Trio, Minimalist Piano, Monkey
 Island Vibes, Electro Swing, Synthwave, Bossa Nova, 70s Funk, Spaghetti
 Western, Celtic Tavern, Café Musette, Liquid Drum & Bass, Castlevania Vibes,
 16-bit JRPG, Mirrorball Disco, Baroque Court, Orbital Glass, Midnight Platform,
-Courtyard Nine, Low Log, Tokyo Fusion, Lantern Current) and it plays forever, never repeating, without streaming anything: every note
+Courtyard Nine, Low Log, Tokyo Fusion, Lantern Current, The Long Way Round) and it plays forever, never repeating, without streaming anything: every note
 is arranged and synthesized live in the
 page.
 
@@ -29,6 +29,10 @@ page.
   Lantern Current rolls in 12/8. A marimba and a plucked string share a
   single line, swapping notes every four bars. Try seeds `RIVER` for flute,
   `LANTERN` for muted horn or `NIGHT` for vibraphone with only this style selected.
+  The Long Way Round rings real English changes: bells that may only swap with a
+  neighbour go through every order of five there is, once each, and home. The
+  other players sing whichever bell leads and whichever lies last, the bells
+  choose the way through the chords, and the page draws their path.
 - **Still just MIDI, played like it means it.** The arranger writes notes,
   velocities, program changes and pitch bend (slides, swells, accents, chokes),
   and **Save MIDI** keeps all of it. By default *Synth* (modelled instruments,
@@ -175,7 +179,8 @@ re-calibrates loudness), listen, commit.
 
 The original eighteen corpora were written by Claude (Opus 5.5) directly
 during development. Astra added Orbital Glass and Midnight Platform. Grok added
-Courtyard Nine and Low Log. Neon added Tokyo Fusion. Codex added Lantern Current. Running
+Courtyard Nine and Low Log. Neon added Tokyo Fusion. Codex added Lantern Current. Claude
+(Opus 5.6) added The Long Way Round. Running
 the generation tool replaces the selected corpus with an API-generated one.
 
 ### Adding a style

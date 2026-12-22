@@ -26,6 +26,7 @@ import {
   writeOstinato,
   writeRoll,
 } from "./parts.js";
+import { type BellBar, type RingingPlan, homeChord, planRinging, singChanges, walkChords, writeBells, writeTenor } from "./ringing.js";
 import { type RoundPlan, Tune, castVoices, shareAt, voicesAt, writeRound } from "./round.js";
 import { type Bar, type BarInfo, CHANNELS, type ControlEvent, type NoteEvent } from "./types.js";
 
@@ -76,6 +77,7 @@ interface PlannedSection {
   roles: Role[];
   hocket?: string;
   round?: RoundPlan;
+  ringing?: RingingPlan;
   pass: number;
   transpose: number;
   material: Material;
@@ -145,6 +147,8 @@ export class Piece {
   /** The style's rounds by id, and the parts that sing them in the order this track has them come in. */
   private readonly tunes = new Map<string, Tune>();
   private cast: string[] = [];
+  /** What the bells ring in each bar (see ringing.ts), for a form with sections that ring. */
+  private bells: (BellBar | undefined)[] = [];
   /** Sweeps, builds and stutters, for a style with parts and `moves`. */
   private moves: MovePlan | undefined;
 
@@ -197,7 +201,9 @@ export class Piece {
     const secOf = (ss: typeof body) => ss.reduce((a, s) => a + s.bars, 0) * barSec;
     const target = plan.float(opts.minSeconds, opts.maxSeconds);
     let passes = 1;
-    if (body.length) {
+    // Changes are rung once: a second pass would ring the same rows again.
+    const rings = form.sections.some((s) => s.ringing);
+    if (body.length && !rings) {
       while (passes < 12 && secOf(head) + secOf(tail) + secOf(body) * (passes + 1) <= target) passes++;
       while (passes < 12 && secOf(head) + secOf(tail) + secOf(body) * passes < opts.minSeconds) passes++;
     }
@@ -244,6 +250,7 @@ export class Piece {
         roles,
         hocket: s.hocket,
         round: s.round,
+        ringing: s.ringing,
         pass,
         transpose,
         material,
@@ -271,10 +278,30 @@ export class Piece {
       last.harmony = new Harmony(last.material.progression, last.bars * c.beatsPerBar);
       bar = last.startBar + last.bars;
     }
+    if (rings) this.ring(sections);
     this.sections = sections;
     this.bodyBars = bar;
     this.totalBars = this.set ? bar : bar + 2;
     if (this.parts) this.grid = this.planParts(this.parts, bar);
+  }
+
+  /** Compose what the bells ring, and lay each ringing section's chords under it. */
+  private ring(sections: PlannedSection[]): void {
+    const c = this.corpus;
+    const rng = this.rng.fork("ringing");
+    this.bells = planRinging(c, sections, rng);
+    let before: string | undefined;
+    sections.forEach((s, i) => {
+      if (!s.ringing) return void (before = undefined);
+      const written = s.material.progression;
+      const after = sections[i + 1];
+      const turns = before !== undefined && sections[i - 1]!.material.progression.id !== written.id;
+      const to = after?.ringing && !after.ringing.changes ? after.material.progression.chords[0]!.symbol : undefined;
+      const bars = this.bells.slice(s.startBar, s.startBar + s.bars) as BellBar[];
+      const chords = s.ringing.changes ? walkChords(written, bars, this.mode, c.beatsPerBar, rng.fork(`chords:${i}`), before, to, turns) : homeChord(written, c.beatsPerBar);
+      s.harmony = new Harmony(chords, s.bars * c.beatsPerBar);
+      before = chords.chords[chords.chords.length - 1]!.symbol;
+    });
   }
 
   /** The arrangement grid for a style with parts, from its own random stream. */
@@ -476,6 +503,8 @@ export class Piece {
       const barInSection = barInPiece - section.startBar;
       const barStart = barInSection * bpb;
       info.chords = section.harmony.between(barStart, barStart + bpb).map((s) => s.chord.symbol);
+      const bells = this.bells[barInPiece];
+      if (bells) info.ringing = bells.info;
       const rng = this.rng.fork(`bar:${barInPiece}`);
       const context = (stream: string, instrument: Instrument): BarContext => ({
         rng: rng.fork(stream),
@@ -588,6 +617,11 @@ export class Piece {
   private renderRole(role: Role, ctx: BarContext, section: PlannedSection): NoteEvent[] {
     const m = section.material;
     const isLastBar = ctx.barInSection === section.bars - 1;
+    if (section.ringing) {
+      const at = section.startBar + ctx.barInSection;
+      if (role === "arp") return writeBells(ctx, this.bells, at);
+      if (role === "lead" || role === "counter") return singChanges(ctx, this.bells, at, role, melodicRange(role, ctx.instrument.octave, this.corpus.melody));
+    }
     switch (role) {
       case "drums": {
         let pattern = section.grooves[0];
@@ -800,6 +834,9 @@ export class Piece {
       for (const n of held) n.key = foldIntoRange(n.key, low, high);
       out.push(...held.filter((n, i) => held.findIndex((m) => m.key === n.key) === i));
     }
+    const lastBells = this.bells[this.bodyBars - 1];
+    const bellCtx = lastBells && ctxFor("arp");
+    if (bellCtx && chordRole !== "arp") out.push(writeTenor(bellCtx, lastBells, dur));
     const bassCtx = ctxFor("bass");
     if (bassCtx && last.roles.includes("bass")) {
       const root = 12 * (bassCtx.instrument.octave + 1) + bassCtx.tonic;

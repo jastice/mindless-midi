@@ -8,6 +8,7 @@ import wasmUrl from "libadlmidi-js/dist/libadlmidi.nuked.browser.wasm";
 import type { StyleBundle } from "../corpus/schema.js";
 import { randomSeed } from "../theory/seed.js";
 import { chordName } from "../theory/theory.js";
+import { BellLines } from "./bells.js";
 import { mediaAnchor } from "./media_anchor.js";
 import { EXPRESSION, type Engine, Player, type Position, type TimedBar } from "./player.js";
 
@@ -96,6 +97,8 @@ async function main(): Promise<void> {
   Object.assign(window, { mindlessMidi: { player, styles } });
   const roll = new Roll($<HTMLCanvasElement>("roll"), player);
   roll.start();
+  const bells = new BellLines($("bells"), player);
+  bells.start();
 
   // --- Styles -------------------------------------------------------------
   const grid = $("styles");
@@ -171,6 +174,7 @@ async function main(): Promise<void> {
     if (document.documentElement.dataset.engine !== shown) {
       document.documentElement.dataset.engine = shown;
       roll.readTheme();
+      bells.readTheme();
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
     }
     $("edition").textContent = e.edition;

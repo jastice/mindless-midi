@@ -24,6 +24,7 @@ Code in `src/app/`, assembled into a static site by `//site`. Run it with
 | `app.ts` | Page wiring: style picker, transport, now-playing, Media Session, persistence. Each engine is also an "edition" of the page, styled in `styles.css` by `data-engine`. |
 | `player.ts` | Main-thread playback. Owns the AudioContext and the engines, asks the [conductor](../modules/engine.md) for bars a few seconds ahead and ships them to the FM worklet or the stem render worker. Shared with [Mighty Midi](./mighty-midi.md) (`//src/app:player`). |
 | `roll.ts` | The scrolling score: ink noteheads on two staves, lead in the style's spot colour, drums as crosses. |
+| `bells.ts` | The way round, shown while a piece rings bells: every row of the touch, one working bell's path in the spot colour, and the row of the moment. |
 | `media_anchor.ts` | Plays a silent looping clip while music plays, so media keys and the OS now-playing widget reach the page. |
 | `index.html`, `styles.css`, `fonts/`, `favicon.svg`, `social.png` | Page shell and assets. `index.html` is stamped with the build commit by `stamp_build_info`. |
 

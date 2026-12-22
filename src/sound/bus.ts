@@ -162,6 +162,11 @@ Object.assign(PRESETS, {
     duck: { depth: { pad: 0.17, comp: 0.08 }, release: 0.16 },
     highpass: { lead: 160, counter: 145, arp: 120, comp: 110, pad: 185 },
   },
+  // The Long Way Round: a stone tower. The bells and the voices share its height; the bass stands at the foot of the stairs.
+  long_way_round: {
+    reverb: { seconds: 3.4, predelay: 0.038, bright: 0.42, send: { arp: 0.24, lead: 0.36, counter: 0.3, pad: 0.42, comp: 0.24, bass: 0.07 } },
+    highpass: { arp: 70, lead: 140, counter: 90, pad: 150, comp: 110 },
+  },
   // DJ Claudia. A dark room: dotted-eighth echoes on the stab and the bleep, everything breathing with the kick.
   minimal_techno: {
     reverb: { seconds: 2.4, predelay: 0.02, bright: 0.35, send: { arp: 0.22, comp: 0.3, pad: 0.4, drums: 0.05 } },

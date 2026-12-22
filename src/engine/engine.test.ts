@@ -538,8 +538,8 @@ test("without expression a piece has no gestures, curves or bends", () => {
 });
 
 test("expression plays the same notes: only velocity, a choked hat's length and controllers differ", () => {
-  const plain = take(new Conductor(styles, "same-notes"), 1500);
-  const played = take(new Conductor(styles, "same-notes", expressive), 1500);
+  const plain = take(new Conductor(styles, "same-notes"), 3000);
+  const played = take(new Conductor(styles, "same-notes", expressive), 3000);
   const kinds = new Set<string>();
   let quieter = 0;
   plain.forEach((bar, i) => {
